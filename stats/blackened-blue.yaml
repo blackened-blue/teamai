@@ -1,12 +1,12 @@
 username: blackened-blue
-updatedAt: 2026-11-27T17:22:06.138Z
+updatedAt: 2026-11-29T15:04:32.460Z
 skills:
   speckit-plan:
     count: 1
     lastUsed: 2026-10-23T16:57:59.754Z
   teamai:
-    count: 15
-    lastUsed: 2026-11-27T16:39:27.849Z
+    count: 16
+    lastUsed: 2026-11-27T17:28:14.638Z
   grilling:
     count: 1
     lastUsed: 2026-10-27T16:37:04.054Z
@@ -24,12 +24,12 @@ interventions:
   interrupt: 2
   toolReject: 1
   correction: 136
-prompts: 609
+prompts: 839
 tokens:
-  input: 4796
-  output: 2970828
-  cacheRead: 576794819
-  cacheCreation: 12711568
+  input: 20650
+  output: 13423413
+  cacheRead: 1988510322
+  cacheCreation: 55801483
 daily:
   2026-10-22:
     sessionsEnded: 5
@@ -169,15 +169,37 @@ daily:
     cacheEligibleInputTokens: 6329342
     priceVersion: litellm-2026-10-31-b264711
   2026-11-27:
-    sessionsEnded: 1
-    sessionsSucceeded: 1
-    promptTurns: 7
-    durationMs: 1224782
+    sessionsEnded: 2
+    sessionsSucceeded: 2
+    promptTurns: 237
+    durationMs: 33906555
     sessionsCorrected: 0
-    pricedRequests: 41
-    costMicros: 227644
-    cacheReadTokens: 3563257
-    cacheEligibleInputTokens: 3662515
+    pricedRequests: 2046
+    costMicros: 25684723
+    cacheReadTokens: 1415278760
+    cacheEligibleInputTokens: 1458483787
+    priceVersion: litellm-2026-10-31-b264711
+  2026-11-28:
+    sessionsEnded: 0
+    sessionsSucceeded: 0
+    promptTurns: 0
+    durationMs: 0
+    sessionsCorrected: 0
+    pricedRequests: 4307
+    costMicros: 67339389
+    cacheReadTokens: 0
+    cacheEligibleInputTokens: 0
+    priceVersion: litellm-2026-10-31-b264711
+  2026-11-29:
+    sessionsEnded: 0
+    sessionsSucceeded: 0
+    promptTurns: 0
+    durationMs: 0
+    sessionsCorrected: 0
+    pricedRequests: 1436
+    costMicros: 15587143
+    cacheReadTokens: 0
+    cacheEligibleInputTokens: 0
     priceVersion: litellm-2026-10-31-b264711
 attended:
   interventions:
@@ -185,12 +207,12 @@ attended:
     interrupt: 1
     toolReject: 1
     correction: 26
-  prompts: 182
+  prompts: 412
   tokens:
-    input: 1592
-    output: 893438
-    cacheRead: 156788820
-    cacheCreation: 3011987
+    input: 17446
+    output: 11346023
+    cacheRead: 1568504323
+    cacheCreation: 46101902
   daily:
     2026-10-28:
       sessionsEnded: 0
@@ -265,21 +287,43 @@ attended:
       cacheEligibleInputTokens: 6329342
       priceVersion: litellm-2026-10-31-b264711
     2026-11-27:
-      sessionsEnded: 1
-      sessionsSucceeded: 1
-      promptTurns: 7
-      durationMs: 1224782
+      sessionsEnded: 2
+      sessionsSucceeded: 2
+      promptTurns: 237
+      durationMs: 33906555
       sessionsCorrected: 0
-      pricedRequests: 41
-      costMicros: 227644
-      cacheReadTokens: 3563257
-      cacheEligibleInputTokens: 3662515
+      pricedRequests: 2046
+      costMicros: 25684723
+      cacheReadTokens: 1415278760
+      cacheEligibleInputTokens: 1458483787
+      priceVersion: litellm-2026-10-31-b264711
+    2026-11-28:
+      sessionsEnded: 0
+      sessionsSucceeded: 0
+      promptTurns: 0
+      durationMs: 0
+      sessionsCorrected: 0
+      pricedRequests: 4307
+      costMicros: 67339389
+      cacheReadTokens: 0
+      cacheEligibleInputTokens: 0
+      priceVersion: litellm-2026-10-31-b264711
+    2026-11-29:
+      sessionsEnded: 0
+      sessionsSucceeded: 0
+      promptTurns: 0
+      durationMs: 0
+      sessionsCorrected: 0
+      pricedRequests: 1436
+      costMicros: 15587143
+      cacheReadTokens: 0
+      cacheEligibleInputTokens: 0
       priceVersion: litellm-2026-10-31-b264711
 outcomes:
   attended:
     none:
-      sessions: 3
+      sessions: 4
       tokens:
-        input: 276
-        output: 72201
+        input: 284
+        output: 77837
       interventions: 2
