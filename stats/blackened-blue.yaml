@@ -1,5 +1,5 @@
 username: blackened-blue
-updatedAt: 2026-11-29T15:04:32.460Z
+updatedAt: 2026-11-30T18:29:20.561Z
 skills:
   speckit-plan:
     count: 1
@@ -20,16 +20,16 @@ skills:
     count: 1
     lastUsed: 2026-11-08T10:29:26.340Z
 interventions:
-  sessions: 55
+  sessions: 56
   interrupt: 2
   toolReject: 1
   correction: 136
-prompts: 839
+prompts: 907
 tokens:
-  input: 20650
-  output: 13423413
-  cacheRead: 1988510322
-  cacheCreation: 55801483
+  input: 23304
+  output: 14678447
+  cacheRead: 2119896835
+  cacheCreation: 60846546
 daily:
   2026-10-22:
     sessionsEnded: 5
@@ -171,13 +171,13 @@ daily:
   2026-11-27:
     sessionsEnded: 2
     sessionsSucceeded: 2
-    promptTurns: 237
-    durationMs: 33906555
+    promptTurns: 305
+    durationMs: 39781459
     sessionsCorrected: 0
     pricedRequests: 2046
     costMicros: 25684723
-    cacheReadTokens: 1415278760
-    cacheEligibleInputTokens: 1458483787
+    cacheReadTokens: 1546665273
+    cacheEligibleInputTokens: 1594918017
     priceVersion: litellm-2026-10-31-b264711
   2026-11-28:
     sessionsEnded: 0
@@ -196,23 +196,34 @@ daily:
     promptTurns: 0
     durationMs: 0
     sessionsCorrected: 0
-    pricedRequests: 1436
-    costMicros: 15587143
+    pricedRequests: 2052
+    costMicros: 19261965
+    cacheReadTokens: 0
+    cacheEligibleInputTokens: 0
+    priceVersion: litellm-2026-10-31-b264711
+  2026-11-30:
+    sessionsEnded: 0
+    sessionsSucceeded: 0
+    promptTurns: 0
+    durationMs: 0
+    sessionsCorrected: 0
+    pricedRequests: 669
+    costMicros: 4923323
     cacheReadTokens: 0
     cacheEligibleInputTokens: 0
     priceVersion: litellm-2026-10-31-b264711
 attended:
   interventions:
-    sessions: 24
+    sessions: 25
     interrupt: 1
     toolReject: 1
     correction: 26
-  prompts: 412
+  prompts: 480
   tokens:
-    input: 17446
-    output: 11346023
-    cacheRead: 1568504323
-    cacheCreation: 46101902
+    input: 20100
+    output: 12601057
+    cacheRead: 1699890836
+    cacheCreation: 51146965
   daily:
     2026-10-28:
       sessionsEnded: 0
@@ -289,13 +300,13 @@ attended:
     2026-11-27:
       sessionsEnded: 2
       sessionsSucceeded: 2
-      promptTurns: 237
-      durationMs: 33906555
+      promptTurns: 305
+      durationMs: 39781459
       sessionsCorrected: 0
       pricedRequests: 2046
       costMicros: 25684723
-      cacheReadTokens: 1415278760
-      cacheEligibleInputTokens: 1458483787
+      cacheReadTokens: 1546665273
+      cacheEligibleInputTokens: 1594918017
       priceVersion: litellm-2026-10-31-b264711
     2026-11-28:
       sessionsEnded: 0
@@ -314,8 +325,19 @@ attended:
       promptTurns: 0
       durationMs: 0
       sessionsCorrected: 0
-      pricedRequests: 1436
-      costMicros: 15587143
+      pricedRequests: 2052
+      costMicros: 19261965
+      cacheReadTokens: 0
+      cacheEligibleInputTokens: 0
+      priceVersion: litellm-2026-10-31-b264711
+    2026-11-30:
+      sessionsEnded: 0
+      sessionsSucceeded: 0
+      promptTurns: 0
+      durationMs: 0
+      sessionsCorrected: 0
+      pricedRequests: 669
+      costMicros: 4923323
       cacheReadTokens: 0
       cacheEligibleInputTokens: 0
       priceVersion: litellm-2026-10-31-b264711
