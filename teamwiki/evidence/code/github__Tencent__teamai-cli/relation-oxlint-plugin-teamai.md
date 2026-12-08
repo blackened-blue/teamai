@@ -251,12 +251,12 @@ domain: code-knowledge
 - `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:10
 - `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:44
 - `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:48
-- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:112
-- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:120
-- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:162
-- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:185
-- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:229
+- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:114
+- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:122
+- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:164
+- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:187
 - `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:231
+- `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/shipped-tool-ids.js:233
 - `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/signal-owner.js:8
 - `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/signal-owner.js:14
 - `oxlint-plugin-teamai/utils.js` ← oxlint-plugin-teamai/rules/signal-owner.js:21
