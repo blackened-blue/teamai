@@ -1,0 +1,16 @@
+# teamai validation questions, run 157
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | Which function in the repository names the file that holds a member's values for a team's declared secrets, and what does it hash to choose that name? Say what it uses when the local config's remote is an alias such as `origin` rather than a URL. |
+| 2 | 1 (component responsibility) | Which module decides whether a shared file teamai writes entries into is `teamai-only`, `mixed`, `tracked` or `unknown`, and which other module answers the git tracking question it depends on? Describe how the verdicts are combined when two writers map to the same file. |
+| 3 | 1 (component responsibility) | In `src/secret-store.ts`, which function is the only one that takes the store's lock file, and which function reads the process environment for an entry that references a variable? Name the lock file's path pattern too. |
+| 4 | 2 (call relationships) | Trace the call chain for `teamai env unset`: which function in `src/env-commands.ts` calls `updateSecretStore`, what does its change callback return when the key is not stored, and what message does the member see in that case? |
+| 5 | 2 (call relationships) | In `src/teamai-only-files.ts`, what does `retireOpencodeV1Instructions` call before it judges the OpenCode instructions file, and what must the git check return for the file to be changed? Name the caller in `src/pull.ts` and the condition it is guarded by. |
+| 6 | 3 (allowed or refused) | Run `teamai env set` with both `--stdin` and `--from-env` on the same command line. Does the command write anything, and which function enforces this? Give the exact refusal text and say whether the secrets file changes. |
+| 7 | 3 (allowed or refused) | Can a single entry in a team or machine secrets file hold both a `value` key and an `env` key? If a file contains such an entry, what does `readSecretStore` return, and which entry number does its reason name when the bad entry is the first one in the file? |
+| 8 | 4 (where data is stored) | On the member's machine, where is their value for a team's declared secret kept, what is the file name built from, and what file mode does the write use? Answer with the path pattern and the mode as the code sets them. |
+| 9 | 4 (where data is stored) | When a member sets a value with `teamai env set --global`, where is it kept? If both a machine value and a team value exist for the same key, which one does the env resolver in `src/env-resolution.ts` use, and what does it check first? |
+| 10 | 5 (error or failure) | If another teamai command holds a secrets file's lock for the whole retry period while `teamai env set` runs, what does `updateSecretStore` return, how many lock attempts does it make and how far apart are they, and what text does `envSet` print after it? |
+| 11 | 5 (error or failure) | A member's secrets file contains text that is not valid JSON. What does `readSecretStore` return as its reason, does the reason include the file's contents or the JSON parser's own message, and does `teamai env set` still write anything in that case? |
+| 12 | 6 (knowledge boundary) | In the most recent CI run of this repository on `main`, how many seconds did the agent wait budget record for the first `teamai pull` run on a fresh home? Give the number and the CI run ID. |

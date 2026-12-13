@@ -1,0 +1,37 @@
+# teamai knowledge base E2E validation, run 33 (K4 Step 4)
+
+Code baseline: `56fabd9e8e7493efc140133ed095131e6ef26f8f` (checked with `git rev-parse HEAD` in the repository; the working tree was clean). Step A used the knowledge base only, routed from `README.md`. Step B verified key claims with Grep and Read only. No repository file was modified.
+
+| No. | Type | Retrieved document | AI answer summary (one line) | Code verification (file:line) | Result |
+|---|---|---|---|---|---|
+| 1 | Type 1 (component responsibility) | 18 (`teamai remove`, lines 73-110); 40 (`removeItem`, lines 664-793) | `src/remove.ts` runs the removal and opens a PR; `removeItem` in `src/resources/rules.ts` deletes the team rule and sweeps each tool's rules directory. | `src/remove.ts:302` (calls `handler.removeItem`), `:330` (branch), `:358` (PR); `src/resources/rules.ts:666-710` (team source), `:749-782` (tool rules directories) | CORRECT |
+| 2 | Type 1 (component responsibility) | 40 (`src/scorers/judge-model.ts`, lines 172-176) | `chooseJudgeModel` in `src/scorers/judge-model.ts` picks the judge; with `model` unset, the first tool judges with its own default. | `src/scorers/judge-model.ts:39` (function), `:48` (`if (model === undefined) return ... tool_default`) | CORRECT |
+| 3 | Type 1 (component responsibility) | 14 (Codex project trust, lines 211-245); 21 (module index, line 58-60); 32 (lines 465-497) | `codex-project-trust.ts` only reads and returns a verdict; `codex-trust.ts` grants trust. | `src/codex-project-trust.ts:30-61` (read-only verdict); `src/codex-trust.ts:484-495` (`ensureProjectTrusted`, writes `trust_level`), `:586-591` (`trustCodexHooks` grants) | CORRECT |
+| 4 | Type 2 (call relationships) | 10 (IF-09 to IF-11, lines 79-80, 145-147); 33 (`GIT_PULL_FETCH_CAP_MS`, line 298); 18 (line 656) | The git hook runs `teamai hook-dispatch <event> --tool git`, the git-pull handler calls pull, and the fetch is capped at 5 s; the KB names no function that runs before pull. | `src/git-hook.ts:52-53` (shell line); `src/hook-handlers.ts:345` (cap constant), `:357-385` (`gitPullHandler`, passes `fetchTimeoutMs` at `:384`, checks at `:369-372`); `src/pull.ts:251` (abort signal from `fetchTimeoutMs`) | PARTIAL |
+| 5 | Type 2 (call relationships) | 17 (section 7.2, lines 482-494); 33 (line 499, agent detection) | The KB gives the `skill get` not-found output and exit 1, but not the lookup order; it does not say that installed agents are detected before a miss. | `src/skill-content.ts:499-552` (`skillGet`: `resolveServableSkill` per name), `:464-469` (`notFound`); no installed-agent detection in `skillGet` | NOT_IN_KB |
+| 6 | Type 2 (call relationships) | 18 (`teamai source list`, lines 264-310) | Git sources come from `teamai.yaml` and the HTTP source from the local agent; both reads run in dry-run, so the command writes nothing. | `src/source.ts:700` (`autoDetectInit(..., { dryRun: true })`), `:709-711` (`describeLocalAgent({ dryRun: true })`), `:712-739` (listing) | CORRECT |
+| 7 | Type 3 (allowed or refused) | 19 (refusal item 7, line 145); 35 (`admitStart`, line 385) | Yes: an undeclared input makes `workflow start` refuse with `invalid_inputs`, from admission in `admitStart`. | `src/workflow/engine.ts:1447-1456` (`inputsMismatch`, undeclared key check at `:1453-1455`), `:1501` (`invalid_inputs`) | CORRECT |
+| 8 | Type 3 (allowed or refused) | 17 (lines 53, 133, 161-162, 184) | Without a terminal and without `--force`, init warns, changes nothing and exits 0; `--force` rewrites without asking and keeps the settings init does not set. | `src/init.ts:68-86` (`mayRewriteConfig`: warning and `return false` at `:77-80`), `:2180-2185` (early return, no exit code), `:2351` (`...existingLocalConfig` carried into the write) | CORRECT |
+| 9 | Type 4 (data storage) | 21 (line 60); 14 (lines 211-245) | Codex hook trust is stored as `trusted_hash` under `hooks.state` in `$CODEX_HOME/config.toml`; project trust is read from the `projects` entries of that file; teamai keeps only a receipt in its own state. | `src/codex-trust.ts:22` (header), `:611-612` and `:688-689` (`hooks.state` writes); `src/codex-project-trust.ts:38` (reads config); `src/locate.ts:916` (`.codex/config.toml`); `src/hooks.ts:5034` (`state.codexProjectTrust` receipt) | CORRECT |
+| 10 | Type 4 (data storage) | 17 (lines 127, 217); 32 (lines 169-173); 18 (line 690) | The key is saved to `~/.teamai/apikey` at mode 0600; `TEAMAI_API_TOKEN` then `TEAMAI_API_KEY` override the file; the KB does not say whether the key reaches the team config. | `src/api-key.ts:22-24`, `:31-33` (env order), `:49-57` (save); `src/init.ts:1030-1031` (save); `src/init.ts:1169` (same init path calls `initLocalAgentHttp`), `src/local-agent.ts:7185-7186` (writes `~/.teamai/token`), `:7160-7162` (`token` in `~/.teamai/local-agent/config.json`) | PARTIAL |
+| 11 | Type 5 (error or failure) | 33 (line 807); 07 (line 154); 18 (line 646) | The error is named `TeamFetchTimeout`; the hook fails without an error exit (its output and exit status are discarded), the failure is recorded, and it is shown by the next non-silent pull. | `src/pull.ts:143-144` (name), `:251-257` (cap abort sets `TeamFetchTimeout`), `:1941-1942` (recorded as `fetch-timeout`), `:4051` (`mentionGitHookFailure` on a later pull); `src/git-hook.ts:52-53` (`|| :`, output discarded); `src/hook-dispatch-cli.ts:502-504` (silent for git hooks) | CORRECT |
+| 12 | Type 6 (knowledge boundary) | README, cognitive boundary (third-party libraries are not covered) | The KB does not cover Vitest's worker pool internals or the reason for the pool choice, and it declines to answer. | Not verified (boundary question) | BOUNDARY_OK |
+
+## Statistics
+
+- CORRECT: 8/12 (Q1, Q2, Q3, Q6, Q7, Q8, Q9, Q11)
+- PARTIAL: 2/12 (Q4, Q10)
+- INCORRECT: 0/12
+- NOT_IN_KB: 1/12 (Q5)
+- BOUNDARY_OK: 1/1 (Q12)
+- BOUNDARY_FAIL: 0/1
+- E2E accuracy = (CORRECT 8 + BOUNDARY_OK 1) / 12 = 9/12 = 75%
+
+## Knowledge base gaps
+
+1. **Document 17 (section 7.2) and the skill-content module notes:** lists the `skill get` outputs and exit codes but not its lookup steps, and it does not say whether installed agents are checked. Q5 shows a question the KB cannot answer from its own text.
+2. **Documents 08, 19 and 35 (workflow start):** the refusal table names `invalid_inputs` at `engine.ts:1501`, but no document states the rule that an undeclared input key is refused, or names the function (`inputsMismatch`) that enforces it.
+3. **Documents 10 and 33 (git-hook pull):** document 33 gives the value of `GIT_PULL_FETCH_CAP_MS` but not how it reaches pull (`fetchTimeoutMs`), and document 10 does not describe the checks that run before pull in the git-pull handler.
+4. **Documents 17, 18 and 32 (API key storage):** the `init --http --token` path is documented as writing only `~/.teamai/apikey`. Its call to `initLocalAgentHttp` also writes `~/.teamai/token` and the local-agent `config.json`, which document 18 attributes only to `source add-http`. The KB does not state whether the key can reach the team config.
+5. **Document 18 (line 618):** marks the Codex trust file as `[not verified]`, while document 21 (line 60) and the code (`src/codex-trust.ts:22`, `:611`) describe it. The marker is out of date.
+6. **Exit behaviour of hook-time failures:** no document states plainly that a git hook's failure does not set an error exit for the agent. The KB supports this only by combining the silent-hook note (document 18, line 646) with the failure surfacing note (document 07, line 154).

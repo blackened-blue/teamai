@@ -1,0 +1,81 @@
+======================================================================
+  Knowledge base quality validation report
+  Directory: /Users/blackened-blue/Desktop/codespaces/knowledge
+  Files: 67 .md files (20 component documents)
+======================================================================
+
+## 1. Link integrity check
+
+✅ All links valid (67 files checked)
+
+## 2. Search-Anchor coverage
+
+⚠️ 27/67 files have a search-anchor (40%)
+   Missing: 14_Uncovered_Modules_Design.md
+   Missing: 15_Additional_Modules_Design.md
+   Missing: 16_CLI_Command_Reference.md
+   Missing: 17_CLI_Behaviour_Sync_and_Setup.md
+   Missing: 18_CLI_Behaviour_Machine_and_Hooks.md
+   Missing: 19_CLI_Behaviour_Workflows_and_Scoring.md
+   Missing: 20_CLI_Behaviour_Knowledge_and_Dashboard.md
+   Missing: _review/behaviour-log-17.md
+   Missing: _review/behaviour-log-18.md
+   Missing: _review/behaviour-log-19.md
+   Missing: _review/behaviour-log-20.md
+   Missing: _review/k1-architecture-map.md
+   Missing: _review/k2-doc-list.md
+   Missing: _review/k3-consistency-check.md
+   Missing: _review/k4-cli-coverage-log.md
+   Missing: _review/k4-coverage-log-2.md
+   Missing: _review/k4-coverage-log.md
+   Missing: _review/k4-e2e-validation-run2.md
+   Missing: _review/k4-e2e-validation-run3.md
+   Missing: _review/k4-e2e-validation-run4.md
+   Missing: _review/k4-e2e-validation-run4b.md
+   Missing: _review/k4-e2e-validation-run5.md
+   Missing: _review/k4-e2e-validation-run6.md
+   Missing: _review/k4-e2e-validation-run7.md
+   Missing: _review/k4-e2e-validation-run8.md
+   Missing: _review/k4-e2e-validation.md
+   Missing: _review/k4-fix-log-2.md
+   Missing: _review/k4-fix-log-3.md
+   Missing: _review/k4-fix-log-4.md
+   Missing: _review/k4-fix-log.md
+   Missing: _review/k4-quality-report.md
+   Missing: _review/k4-questions-run3.md
+   Missing: _review/k4-questions-run4.md
+   Missing: _review/k4-questions-run5.md
+   Missing: _review/k4-questions-run6.md
+   Missing: _review/k4-questions-run7.md
+   Missing: _review/k4-questions-run8.md
+   Missing: _review/verify-group-a.md
+   Missing: _review/verify-group-b.md
+   Missing: _review/verify-group-c.md
+
+## 3. AI Quick Reference table coverage (component documents)
+
+✅ 20/20 component documents have an AI Quick Reference table (100%)
+
+## 4. Bidirectional link check (component → main architecture)
+
+✅ 20/20 component documents link back to the main architecture (100%)
+
+## 5. README index coverage
+
+⚠️ README indexes 36/65 documents (55%)
+   Not indexed:
+     _review/behaviour-log-17.md
+     _review/behaviour-log-18.md
+     _review/behaviour-log-19.md
+     _review/behaviour-log-20.md
+     _review/k2-doc-list.md
+     _review/k3-consistency-check.md
+     _review/k4-cli-coverage-log.md
+     _review/k4-coverage-log-2.md
+     _review/k4-coverage-log.md
+     _review/k4-e2e-validation-run2.md
+
+======================================================================
+  Overall score: 60/100 (60%)
+  Rating: ❌ Needs improvement. There are many quality issues
+======================================================================

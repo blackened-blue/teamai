@@ -1,0 +1,16 @@
+# teamai validation questions, run 167
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | In packages/runtime-t3/src/place.ts, the decision to record a T3 project as one teamai added is made inside projectFor, while packages/runtime-t3/src/added-projects.ts only stores the list. List every condition projectFor checks before it calls options.added.add. |
+| 2 | 1 (component responsibility) | In packages/runtime-sandbox/src/bounded-tail.ts, boundedEnds keeps the start of a stream and its end. Which part of boundedEnds keeps the start, which existing function does it hand the end to, and under what condition does text() put a newline between the start and the end? |
+| 3 | 1 (component responsibility) | In packages/runtime-sandbox/src/deadline.ts, by() returns { kind: 'late' } once its deadline passes. Does by() cancel, stop or abort the promise it was given? Name the code that decides this and say what the work promise does afterwards. |
+| 4 | 2 (call relationships) | In packages/runtime-sandbox/src/runtime.ts, the open handler starts sweep(). Does open wait for the sweep before it writes the accepted event? Give the exact call form used, and name the deadline wrapper that bounds the removal work inside sweep. |
+| 5 | 2 (call relationships) | In packages/runtime-t3/src/place.ts, which code paths call options.added.drop, and what must be true for each call to run? Name the enclosing function. |
+| 6 | 3 (allowed or refused) | In packages/shared/src/regular-file.ts, suppose a path is a symbolic link to a regular file. Does readRegularFileSync read the target or reject the link? Does readRegularFileNoLink do the same? Name the flag or check that decides each outcome. |
+| 7 | 3 (allowed or refused) | In packages/runtime-t3/src/place.ts, a T3 project exists for a folder but is still not recorded in the added list. Name every condition under which projectFor skips the add, including what happens when mainCheckout(s.checkout) rejects. |
+| 8 | 4 (where data is stored) | For a member whose home (the value getUserHome() returns) is /home/member, with no install home set, what is the full path of the file that holds the T3 added-projects list? Name the functions that build it. |
+| 9 | 4 (where data is stored) | In packages/runtime-sandbox/src/warm.ts, where is the scratch directory for a warm-image build created, and what name pattern does it get? Which process identifier appears in that name? |
+| 10 | 5 (error or failure) | In packages/runtime-t3/src/added-projects.ts, suppose added-projects.json holds truncated JSON after a crash, and then the T3 runtime records a new project with add(). What does the file contain afterwards, and what becomes of the entries that were in the truncated file? |
+| 11 | 5 (error or failure) | In packages/runtime-sandbox/src/bounded-tail.ts, call boundedEnds with head 1 and tail 10, push one chunk that is a single emoji (U+1F600, two UTF-16 code units), then call text(). What string comes back, how many UTF-16 code units does it have, and why? |
+| 12 | 6 (knowledge boundary) | According to the repository's recorded measurements, how many milliseconds does removeLeftScratch() in packages/runtime-sandbox/src/warm.ts take on a macOS machine with several hundred leftover teamai-warm scratch directories? |

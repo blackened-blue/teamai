@@ -1,0 +1,49 @@
+# K4 end-to-end validation, run 332
+
+Purpose: the sixth set after the run 327 fixes. Run 332 is 66.7%, below 80%, so there is no pair. Runs 330 (75.0%), 331 (66.7%) and 332 (66.7%) are all below 80%. The next pair candidates are runs 333 and 334.
+
+Method: the questions were written by a fresh `claude -p` process that did not read the knowledge base (`_review/k4-questions-run332.md`). The population (216 files) and the sample were checked with `random.Random(332).sample(files, 8)`, which matches the file list in the writer prompt. The answering agent was a fresh `claude -p` process with `--allowedTools Read Grep Glob`, run in a copy of the knowledge base that excludes `_review/`, so it did not see the question file or the answer key. Grading read the code in `src/` and the knowledge-base lines each answer cited.
+
+Scoring rule: as in runs 325 to 331. CORRECT and BOUNDARY_OK count as passes; PARTIAL, NOT_IN_KB and INCORRECT count as failures. An answer is INCORRECT when it states something the code does not support, including a false claim taken from a wrong knowledge-base line. A correct answer that leaves out secondary branches or a secondary detail is not marked down. A line citation that names an import where the call is one line away is a nit.
+
+Chosen files: `src/env-commands.ts`, `src/local-agent.ts`, `src/pid-monitor.ts`, `src/post-pull.ts`, `src/recall-provenance.ts`, `src/recall.ts`, `src/skill-command.ts`, `src/tool-home-record.ts`. Seven of the eight produced questions; `src/local-agent.ts` produced none.
+
+| No. | Type | Retrieved document | AI answer summary | Code verification | Result |
+|---|---|---|---|---|---|
+| 1 | 1 | 33_Module_Detail_Root_B.md:860; 22_Module_Index_Root_B.md:92 | `resolveMonitorPid` is in `pid-monitor.ts` (around line 226). It walks up from the hook's parent and returns the first process that is not a shell. The export is inferred, not confirmed, because the module index lists different key exports. | `resolveMonitorPid` at `pid-monitor.ts:226-228` and the `walkToNonShell` walk at `:191-216` match. The answer omits the fallback: when no non-shell ancestor is found, the function returns `best`, which can sit above the hook's parent. A secondary branch. | CORRECT |
+| 2 | 1 | 33_Module_Detail_Root_B.md:876-881; 22_Module_Index_Root_B.md:94 | `runDeclaredPostPull` (`post-pull.ts`) does nothing with no team config, no declared `postPull` script, or no file at the script path. Errors are logged as `postPull: skipped`, and the pull continues. Otherwise it runs the script through `runPostPull` with the wait budget. `pull.ts` imports it. | `runDeclaredPostPull` at `post-pull.ts:73`; the `postPull: skipped` message is logged at debug level (`post-pull.ts:110`); `pull.ts:97` imports it and `pull.ts:4449` calls it. The repo-clone path assertion is not stated. A secondary detail. | CORRECT |
+| 3 | 1 | none | "The knowledge base does not contain `mergeRecallObservations`." | The name has no hits in the knowledge base (checked). The function is at `recall-provenance.ts:43-52`. | NOT_IN_KB |
+| 4 | 1 | 34_Module_Detail_Root_C.md:603-607; 23_Module_Index_Root_C.md:80 | `recordToolHomes` (`tool-home-record.ts`) records the tool homes that `init` and `pull` observe. It returns `[]` when `nextToolHomes` finds no change. A write failure or a held lock is logged as a warning, not thrown. Callers: `init.ts` (1120, 1841, 2940) and `pull.ts:1987`. | `recordToolHomes` at `tool-home-record.ts:123`. The callers match: `init.ts:1120`, `:1841`, `:2940` and `pull.ts:1987`. The write-failure and lock paths match the writer's key, which also says other errors are rethrown; the answer does not claim that they are swallowed. | CORRECT |
+| 5 | 2 | 34_Module_Detail_Root_C.md:96 | "Other files, such as `src/benchmark/result.ts:14` and `src/utils/search-index.ts:38`, only import it." | `recall.ts:21` imports `recordRecallIndexes` and calls it at `recall.ts:1257`; it is the only caller. `benchmark/result.ts:14` imports `mergeRecallObservations` and `RecallObservation`; `utils/search-index.ts:38` imports `RECALL_TRACE_ENV`. Neither imports `recordRecallIndexes`. The answer repeats the knowledge-base line that listed them under callers. | INCORRECT |
+| 6 | 2 | 33_Module_Detail_Root_B.md:856, :863 | Names two callers: `dashboard-collector.ts` (2423) and `dashboard.ts` (168). It says the two knowledge-base lines conflict and that it could not check the source. | Both calls exist: `dashboard-collector.ts:2423` and `dashboard.ts:168`. The answer had no source access, so "could not check" is true of its setup. The conflict was real: line 863 omitted `dashboard.ts:168`. The facts are right; the answer leaves the conflict open, a nit. | CORRECT (nit) |
+| 7 | 3 | 34_Module_Detail_Root_C.md:432 | "The knowledge base does not contain `assertAllowedDownloadHost`." It refuses an unparsable `download_url` (`Invalid download_url`) and a host outside `TEAMAI_SKILL_DOWNLOAD_HOSTS`. It does not say what an allowed input returns. | The name has no hits in the knowledge base (checked). The refusals match `skill-command.ts:57-58` and `:61-62`. The return for an allowed URL is missing: the function is typed `void` and returns nothing (`skill-command.ts:49`, `:52`, `:64`). | PARTIAL |
+| 8 | 4 | 34_Module_Detail_Root_C.md:92; 40_Module_Detail_Scorers_Resources_Utils.md:1321 | `RECALL_TRACE_ENV` is defined at `recall-provenance.ts:26` and holds `TEAMAI_BENCHMARK_RECALL_TRACE`. Provenance is traced only when that variable is `'1'`, checked by `indexInMemory` at line 1158. | `recall-provenance.ts:26` matches. The `'1'` check is at `recall-provenance.ts:37` and at `utils/search-index.ts:1158`, which sits in `indexInMemory` (starts at `:1097`). | CORRECT |
+| 9 | 5 | 34_Module_Detail_Root_C.md:434-435 | "The knowledge base does not describe an `uninstall_skill` command." It says the only documented commands are install and update. The module has no production callers. | The detail section did not describe uninstall (a knowledge-base defect, now fixed). The "only install and update" claim misreads the module index, which lists uninstall (`23_Module_Index_Root_C.md:64`). The "no production callers" claim matches the code. The answer does not state the outcome: `uninstall_skill` (`skill-command.ts:266-288`) throws nothing when both entries are missing, and `removeSlugMapEntry` returns at `:153` without writing. | NOT_IN_KB |
+| 10 | 5 | 18_CLI_Behaviour_Machine_and_Hooks.md:244, :246 | `envUnset` reports `<key> has no <value>. Nothing was changed.` when nothing is stored, and exits 0, as a successful removal does. | `env-commands.ts:206`, `:212-214`, `:221`, `:226-227`: the message is logged at info level and `fail` is not called, so `process.exitCode` stays unset. | CORRECT |
+| 11 | 6 | 33_Module_Detail_Root_B.md:858 | The knowledge base gives no measured duration for `ps -A`. The 2000 ms timeout is an upper limit, not a measured time. | `queryPsProcessTable` caps the call at 2000 ms (`pid-monitor.ts:90`). The knowledge base has no `ps -A` text (checked). The answer invents no number. | BOUNDARY_OK |
+| 12 | 6 | none | The knowledge base has no timing for `recall` on a 3,000-page teamwiki, and no timing for `recall` at all. | A search of the knowledge base for a millisecond figure next to "recall" found none (checked). The `~65 ms` comment is in code (`recall.ts:521-523`), not in the knowledge base. The answer invents no number. | BOUNDARY_OK |
+
+```
+CORRECT:        6 / 12   (Q1, Q2, Q4, Q6, Q8, Q10)
+PARTIAL:        1 / 12   (Q7)
+INCORRECT:      1 / 12   (Q5)
+NOT_IN_KB:      2 / 12   (Q3, Q9)
+BOUNDARY_OK:    2 / 2    (Q11, Q12)
+E2E accuracy = (6 + 2) / 12 = 66.7%
+```
+
+Scoring sensitivity: Q6 is the closest call. Its answer names both callers but leaves the conflict open; read strictly as PARTIAL, the score is 58.3%. Q9 is graded NOT_IN_KB because the detail section did not describe uninstall; read as INCORRECT the count does not change, since both categories fail. Q7 is PARTIAL: the refusals are right, but the return for an allowed input is missing.
+
+Finding: the Q5 failure came from the knowledge base. A line in `34_Module_Detail_Root_C.md` listed the importers of `recall-provenance.ts` under "Callers", and the answer read it as callers of `recordRecallIndexes`. The Q6 caller list in `33_Module_Detail_Root_B.md` omitted `dashboard.ts:168`. The Q7 answer gave the refusals but not the return value, because the knowledge base never named `assertAllowedDownloadHost`. The Q9 answer misread the module index, which does list uninstall; the detail section lacked the uninstall path, so it was added. Q3 was a name the knowledge base did not name.
+
+Fixes made in this run (after grading; the run 332 answers were not re-run):
+- `34_Module_Detail_Root_C.md`, recall-provenance section (Q5): the callers bullet now says that only `src/recall.ts:1257` calls `recordRecallIndexes`, and that the two files it named import other names.
+- `34_Module_Detail_Root_C.md`, recall-provenance section (Q3): a `mergeRecallObservations` bullet (`src/recall-provenance.ts:43-52`).
+- `34_Module_Detail_Root_C.md`, skill-command section (Q7, Q9): the host allowlist bullet names `assertAllowedDownloadHost` and gives its void return (`src/skill-command.ts:49-64`); an uninstall bullet (`src/skill-command.ts:266-288`); the input bullet says that an uninstall carries only the slug.
+- `33_Module_Detail_Root_B.md`, pid-monitor section (Q6): the `isProcessAlive` callers now include `dashboard.ts:168`.
+
+Not yet measured: these fixes. Run 333 is the next set.
+
+Link check (`validate_kb.py`): "All links valid (856 files checked)" after the run 332 fixes.
+
+Stop rule: run 332 is 66.7%, below 80%, so runs 331 and 332 are not a pair. Runs 330, 331 and 332 are all below 80%. The next pair candidates are runs 333 and 334, and both must reach 80%.

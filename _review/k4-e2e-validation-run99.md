@@ -1,0 +1,48 @@
+# K4 E2E validation, run 99
+
+Source: `_review/k4-questions-run99.md` (12 questions). Answers use only this knowledge base, starting from `README.md` and following its routing rules. No source repository was read. Baseline commit per README: `56fabd9e8e7493efc140133ed095131e6ef26f8f`.
+
+| No. | Type | Retrieved document | AI answer summary (one line) | Code verification | Result |
+|---|---|---|---|---|---|
+| 1 | 1 (component responsibility) | 02 Default Resources, Architecture Design (code entry) and Data Model variable table (line 99-101); 32 Module Detail, `default-scorers.ts`; 78 Deep Branches round 34, sections 1-2 | Variables are in `VARIABLES` (`src/default-scorers.ts:23-27`): `teamai-routing` gets `skill.name`; `teamai-adoption` gets `doc.id`, `doc.path`, `doc.file`; `teamai-correctness` gets `task.prompt`, `task.successCriteria`. The shipped rubric is read by `DefaultScorers.shipped()` (lines 50-65, exported at 57) from `packageRoot()/scorers/<name>.md`, memoized once. | not checked | pending |
+| 2 | 1 (component responsibility) | 14 Uncovered Modules, section 1 "Workflow leftovers" (Entry points, Main steps: `doctor --fix` sweep); 18 CLI Behaviour, `teamai doctor` (Writes with `--fix`); 35 Module Detail, `leftovers.ts` (Callers) | `doctor --fix` hands run leftovers to `sweepLeftovers` in `src/workflow/leftovers.ts`, called via `sweepRunLeftovers` (`src/doctor.ts:1137-1140`, run at 1237 inside the `--fix` block). The checkout path computed when the business repo root is unset is not recorded in the KB: partly answered. | not checked | pending |
+| 3 | 1 (component responsibility) | 18 CLI Behaviour, `teamai stats` (Output); 50 Deep Branches round 6, section 2a (note on lines 85) | `showStats` (`src/stats.ts:253`) prints the block; the block (sessions, turns, tokens, interventions) is at `src/stats.ts:373-404`. The KB does not record the condition that decides whether it prints, because the code after line 322 was not read. Declined for the condition. | not checked | pending |
+| 4 | 2 (call relationships) | 78 Deep Branches round 34, section 1 "Default rubric resolution"; 40 Module Detail, `src/scorers/cache.ts` (lines 77-104); 15 Additional Modules, section 7 | Calls in order: `readFileSafe` of the override path `<dataHome>/scorers/defaults/<name>.json` (cache.ts:91); `CacheEntrySchema.safeParse(JSON.parse(raw))` (95-96); `DefaultScorers.problems(name, relativePath, content)` (101-102). If no diagnostics, the team override is returned; otherwise the fallback is the shipped `scorers/<name>.md` (cache.ts:104, via `DefaultScorers.shipped`). | not checked | pending |
+| 5 | 2 (call relationships) | 61 Deep Branches round 17, section 1 "The dashboard `/api/scorers` response"; 20 CLI Behaviour, dashboard route table (`/api/scorers` row); 12 Dashboard, API-17 | Route matches `/api/scorers` (`src/dashboard.ts:743-747`) and calls `handleScorers` (380): parse query (400), read events (402-403), `scorerResults({config, query, events, refresh})` (404; builder in `src/dashboard/scorers.ts:427-453`), then `json(200, {configured: true, ...view})` (407). A non-GET method gets 405 `{ error: 'Not supported.' }` (386-390). | not checked | pending |
+| 6 | 3 (allowed or refused) | 02 Default Resources, Core Flows "Flow 3" and the Data Model variable table (lines 99, 189, 198); 15 Additional Modules, section 7 "Scorer delivery refusal" | No, it is refused. `teamai-routing` offers only `skill.name`, so `{{ skill.description }}` is an unoffered read, refused by `problems()` with code `default_scorer_variable` (`src/default-scorers.ts:124-135`). Pull's scorer sync records it as invalid, does not cache it, and removes any override (`src/scorers/cache.ts:344-347`, `:398`). The default keeps running: the shipped `scorers/teamai-routing.md` is returned (`cache.ts:102-104`). | not checked | pending |
+| 7 | 3 (allowed or refused) | 19 CLI Behaviour, "benchmark try <task-file>" section and options table row (line 50) | Yes, per the KB: `benchmark try` "creates no run and needs no init" (`src/workflow-commands.ts:2136`, `src/index.ts:1024`). It writes a temporary commit cache under `os.tmpdir()`, removed afterwards. The KB does not say whether the working directory must be a git checkout for the task's commits. | not checked | pending |
+| 8 | 4 (where data is stored) | 40 Module Detail, `src/scorers/cache.ts` (lines 66-84, file-written note at line 77); 34 Module Detail, `types.ts` `getDataHome` note (line 773); 08 Workflow Engine, Configuration row "Where `<dataHome>` comes from" (line 79) | Under `<dataHome>/scorers/defaults/<name>.json`. The default project data home is `<projectRoot>/.teamai`, so the path is `<projectRoot>/.teamai/scorers/defaults/<name>.json`. In self mode (partitioned) it is under `<dataHome>/workspaces/<id>/scorers/defaults/` instead. | not checked | pending |
+| 9 | 4 (where data is stored) | 18 CLI Behaviour, `teamai stats` (Input line); 34 Module Detail, `src/usage-tracker.ts` (`getUsagePath`, lines 628 and 758) | Project scope reads `<data home>/usage.jsonl` (`<projectRoot>/.teamai/usage.jsonl` by default). A user-scope config whose data home is the shared teamai home reads `~/.teamai/user-usage.jsonl`. Doc 18 gives the user-scope path directly; doc 34 says the choice follows whether the data home is the shared one. | not checked | pending |
+| 10 | 5 (error or failure) | 78 Deep Branches round 34, section 2 "Placeholder fill" (steps 1-3, and "Gap"); 32 Module Detail, `default-scorers.ts` (Failure line 675); 70 Deep Branches round 26, section 2 | `fillIn` renders the template; if the template does not parse, it falls back to the unfilled raw content (`src/default-scorers.ts:148`), and `parseScorer` then fails. `fillIn` throws (line 151) with a message starting "the rubric of teamai's default scorer" and containing "does not fill in for". The rest of the message is elided in the KB. | not checked | pending |
+| 11 | 5 (error or failure) | 69 Deep Branches round 25 (line 52); 18 CLI Behaviour, `teamai doctor` (Writes with `--fix`, line 402); 13 CLI Core, BR-06 (line 96); 68 Deep Branches round 24 (line 109) | Partly. `releaseRemovedCheckoutHooks` (`src/hooks.ts:1953`, called at `src/doctor.ts:1241`) runs inside the `--fix` block before the checks (`buildChecks` at 1250). The KB does not say whether its error is caught, because its body was not read. If the error is not caught, the command ends with one stderr line and exit code 1 (BR-06), and the remaining checks would not run. That is inference from ordering, not verified. | not checked | pending |
+| 12 | 6 (knowledge boundary) | README, "Explicitly not covered" table (Performance, load and latency figures); 18 CLI Behaviour, `teamai stats` (no timing recorded) | Declined. The KB records no timing or performance figures and says the CLI was not run against a real home directory. No millisecond figure can be given from the KB. | not checked | pending |
+
+## KB gaps
+
+- **Q2:** the checkout path that the doctor code computes and passes to `sweepRunLeftovers` when the business repo root is unset (`src/doctor.ts:1137-1140`). Doc 33 gives a different path (the zombie-lock roots at `src/doctor.ts:845-851`), which is not the same sweep.
+- **Q3:** the condition that decides whether the "Session & Usage Statistics" block is printed. The code of `showStats` after `src/stats.ts:322` was not read.
+- **Q7:** whether `benchmark try` requires the working directory to be a git checkout.
+- **Q10:** the exact text of the `fillIn` error message after "does not fill in for".
+- **Q11:** whether `releaseRemovedCheckoutHooks` errors are caught in the `--fix` block, and what the body of `releaseRemovedCheckoutHooks` does (not read).
+- **Q12:** no performance or timing data; out of scope by the README's boundary declaration.
+- **Minor inconsistencies:** the `VARIABLES` range is given as lines 22-27 in doc 32 and 23-27 elsewhere. Doc 18 gives the user-scope usage file as a fixed path, while doc 34 explains it by data-home equality. Both are consistent with the code references given, but neither was re-checked against source.
+
+## Code verification (run 99, by the session that graded it, 2026-12-04)
+
+| No. | Result | Check |
+|---|---|---|
+| 1 | CORRECT | `VARIABLES` is at `src/default-scorers.ts:23-27` with the three variable lists. |
+| 2 | PARTIAL | `sweepRunLeftovers` (`src/doctor.ts:1137-1140`) is named; the checkout path was not confirmed. |
+| 3 | NOT_IN_KB | Declined. |
+| 4 | CORRECT | The override read, parse, `DefaultScorers.problems` and the shipped fallback are the chain verified for `defaultScorerRubric` (`src/scorers/cache.ts:90-104`). |
+| 5 | PARTIAL | The route is `src/dashboard.ts:743`; the 405 body for non-GET was not confirmed for this route (the file has several `Not supported.` responses at `:221`, `:318`, `:324`). |
+| 6 | CORRECT | `default_scorer_variable` refusal for `skill.description` (`src/default-scorers.ts:134`); the shipped default keeps running. |
+| 7 | PARTIAL | Whether `benchmark try` needs a git checkout was not confirmed. |
+| 8 | PARTIAL | The default scorer override path was not re-verified in this pass. |
+| 9 | CORRECT | The user-scope usage file is `~/.teamai/user-usage.jsonl` (`src/usage-tracker.ts:34-41`). |
+| 10 | CORRECT | `fillIn` throws `the rubric of teamai's default scorer <name> does not fill in for <file>` (`src/default-scorers.ts:151`). |
+| 11 | PARTIAL | Whether `releaseRemovedCheckoutHooks` errors are caught was not confirmed; the answer labels it as inference. |
+| 12 | BOUNDARY_OK | Declined correctly. |
+
+Score: CORRECT 5/12 (Q1, Q4, Q6, Q9, Q10), PARTIAL 5/12 (Q2, Q5, Q7, Q8, Q11), INCORRECT 0/12, NOT_IN_KB 1/12 (Q3), BOUNDARY_OK 1/1.
+E2E accuracy = (5 + 1) / 12 = 50.0%.

@@ -1,0 +1,16 @@
+# teamai validation questions, run 143
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | In `packages/tool-core/src/tokens.ts`, what does `forEachJsonLine` do when the transcript file is larger than `INTERVENTION_SCAN_MAX_BYTES`, and what does it do with a line that contains a marker but is not valid JSON? |
+| 2 | 1 (component responsibility) | In `packages/tool-core/src/launch.ts`, `readClaudeResult` receives stdout that may hold several Claude result records. Which record does it read, and does it report an answer or a failure when the chosen record has `is_error` false and an empty `result` string? |
+| 3 | 1 (component responsibility) | In `src/utils/path-safety.ts`, does `resolveReal` throw when the path does not exist, and does it check whether the resolved path lies inside any allowed root? |
+| 4 | 2 (call relationships) | In `src/hook-fast-path.ts`, `runHookFastPath` reads the hook stdin. Under which two conditions does it call `handOffHookStdin` and return `'full'` instead of starting a background child, and which helper's result decides the first condition? |
+| 5 | 2 (call relationships) | In `src/hook-dispatch-cli.ts`, what order does the code use to choose the raw hook payload among a stdin file, git arguments, the stdin handed off by the fast path, and reading the process stdin? Which one wins when a stdin file and a handed-off value are both present? |
+| 6 | 3 (allowed or refused) | In `src/utils/path-safety.ts`, a symlink inside `root` points to a directory outside it, and the candidate is a path through that symlink. Does `assertWithinRoot(root, candidate)` throw, and does `assertSafePath` with `[root]` throw for the same path? |
+| 7 | 3 (allowed or refused) | In `src/utils/path-safety.ts`, which of these resource names pass `assertSafeResourceName` without throwing and which are refused: `skill.v2`, `.hidden`, `my%20skill`, `a%2Fb`, `%E0%A4%A`? For each refusal, name the check in the code that decides it. |
+| 8 | 4 (where data is stored) | The hook fast path reads stdin once and hands the raw text to the full dispatch in the same process. Where is that text kept between the two steps, and what reason does the code give for not using a module-level variable? |
+| 9 | 4 (where data is stored) | When `spawnHeadless` starts a detached headless tool on a non-Windows platform with a `group` directory, what file name does `recordGroup` write, in which directory, and is the record written before or after the spawn call returns? |
+| 10 | 5 (error or failure) | In `src/utils/hook-stdin.ts`, a host writes the hook payload but never closes stdin. How long does `readStdin` wait, what does it return, and what happens to the stream if it has not ended? |
+| 11 | 5 (error or failure) | On Windows, `spawnCommand` throws because cmd.exe cannot carry the arguments to a batch file. What does `spawnHeadless` return in that case, and does `runTool` report the failure as a thrown error or as a value, with what stdout, stderr and exit code? |
+| 12 | 6 (knowledge boundary) | On this machine, how many milliseconds does `forEachJsonLine` take to scan a 49 MiB JSONL file in which every line contains the marker and is valid JSON? Report a measured figure with the Node version, the command used and the hardware, and say whether the repository source alone can answer this question. |

@@ -1,0 +1,18 @@
+{
+  "CLI core": {"type": "NONE", "count": 0, "confidence": "HIGH", "command_registrations": 164, "note": "164 .command( calls in src/index.ts (68 top-level, 96 nested, 10 hidden), plus about 11 in session-flow and pkg modules. CLI commands are invoked by a process, not reached by HTTP, MQ or RPC; classified NONE. Confirm at point 1."},
+  "Dashboard": {"type": "HTTP", "count": 24, "confidence": "HIGH", "note": "24 API endpoints in src/dashboard.ts route branches (17 exact paths, 4 distribution sub-routes, 3 workflow sub-routes). Non-API routes: /, /index.html, /events, /kb-report. Verified statically, not at runtime."},
+  "Resource sync": {"type": "NONE", "count": 0, "confidence": "HIGH"},
+  "Workflow engine": {"type": "NONE", "count": 0, "confidence": "HIGH"},
+  "Tool adapters": {"type": "NONE", "count": 0, "confidence": "HIGH", "note": "21 tool-* packages (17 families + core, definitions, launch, testing); TOOL_IDS has 25 ids (src/tools.ts:17)."},
+  "Runtimes": {"type": "NONE", "count": 0, "confidence": "HIGH", "note": "External step runtimes speak JSON lines over stdio (runtime protocol 1), not an IDL. Sandbox egress proxy (packages/runtime-sandbox/src/judge.ts:327) and T3 OAuth listener (packages/runtime-t3/src/auth.ts:175) are internal, no route registrations."},
+  "Git providers": {"type": "NONE", "count": 0, "confidence": "HIGH", "note": "Outbound HTTP only: 12 fetch sites in src/providers/ (Git host APIs). Not inbound interfaces."},
+  "Codebase knowledge": {"type": "NONE", "count": 0, "confidence": "HIGH"},
+  "Sessions and scoring": {"type": "NONE", "count": 0, "confidence": "HIGH"},
+  "Hooks": {"type": "NONE", "count": 0, "confidence": "HIGH", "note": "Entry: teamai hook-dispatch (src/index.ts:1473)."},
+  "Default resources": {"type": "NONE", "count": 0, "confidence": "HIGH", "note": "Data only: skills/, workflows/ (21), drivers/, runtimes/, sandboxes/, scorers/, hooks/ (5)."},
+  "Shared utilities": {"type": "NONE", "count": 0, "confidence": "HIGH"},
+  "Dev and verification": {"type": "NONE", "count": 0, "confidence": "HIGH", "note": "scripts/, oxlint-plugin-teamai/, vitest configs, .github/. website/ is a separate package."},
+  "MQ (import scan, 2 hits)": {"type": "MQ", "count": 0, "confidence": "HIGH", "note": "The 2 hits are in-process event APIs, not message queues: src/opencode-hooks.ts:458 (ctx.event.subscribe, OpenCode plugin event stream) and src/utils/git.ts:415 (diagnostics.subscribe from node:diagnostics_channel). No MQ client dependency in any package.json."},
+  "RPC (repo-wide)": {"type": "RPC", "count": 0, "confidence": "HIGH", "note": "No *.proto, *.thrift or *.idl files in the repo."},
+  "Local agent (outbound HTTP client, inside CLI core)": {"type": "NONE", "count": 5, "confidence": "MEDIUM", "note": "5 logical outbound routes, DEFAULT_ROUTES in src/local-agent.ts:253-257. Outbound only; target endpoint not verified. Count under HTTP or leave out, at point 1."}
+}

@@ -1,0 +1,16 @@
+# teamai validation questions, run 147
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | In `packages/shared/src/entries-under.ts`, a folder inside `dir` is a symbolic link to a folder outside `dir`. Does `entriesUnder(dir)` return an entry for that link, and does it read the folder the link points to? Name the condition in the code that decides this. |
+| 2 | 1 (component responsibility) | In `packages/shared/src/home.ts`, after `useInstallHome('/some/install/home')` runs in a process, what do `getUserHome()` and `memberHome()` each return, and does `process.env.HOME` change? |
+| 3 | 1 (component responsibility) | In `packages/tool-pi/src/pi-session.ts`, a Pi session line has `type` set to `compaction`, a `usage` object, and no `id`. Are its tokens added to the reading's total, and does it produce an entry in `requests`? Name the schema branch that accepts this line. |
+| 4 | 2 (call relationships) | Which production modules under `src/` call `resolveKeptSetting`, and which `workflows` setting key does each one pass? Name the wrapper function in each module. |
+| 5 | 2 (call relationships) | In `src/workflow-commands.ts`, `runShortcut` calls `shortcutReady`. When `shortcutReady` opens an `EphemeralScope`, under what condition does it call `syncScorersThenWorkflows`, and from which module is that function imported? |
+| 6 | 3 (allowed or refused) | Does `sanitizePrUrl` in `src/workflow/pr-url.ts` accept an `http://` URL? Does it accept an `https://` URL that contains a username? For each refused input, what reason string does it return? |
+| 7 | 3 (allowed or refused) | A member runs a workflow shortcut from a directory with no teamai init, so `isUninitialized()` would be true. The machine's `workflows.allow` setting has a problem that `machineWorkflowAllowProblem()` reports. Does `shortcutReady` start an ephemeral run in a temporary scope, or does it refuse? Name the check that decides it. |
+| 8 | 4 (where data is stored) | For a member whose config scope is `workspace`, name the three config files `resolveKeptSetting` reads for a `workflows` setting, in the order it reads them. Say which function produces the path of the first one. |
+| 9 | 4 (where data is stored) | When `EphemeralScope.open(checkout, teamRepo)` is called with a `teamRepo` that already contains a `teamai.yaml`, is that directory deleted when the returned `close()` runs? Where is the directory that `close()` removes created? |
+| 10 | 5 (error or failure) | In `packages/shared/src/fs-failure.ts`, `canList(folder)` is called for a folder that exists but whose execute permission is missing for the current user. What does it return or throw? Then say what it does when `fs.accessSync` throws an error with no `code` property. |
+| 11 | 5 (error or failure) | In `src/workflow/kept-setting.ts`, a workspace-scope member's scope `config.yaml` sets `workflows.retention` to `forever`, which is not a valid retention. The machine config sets nothing, and the team's `teamai.yaml` sets `never`. Which value does `resolveKeptSetting` return, and what happens to the invalid value? |
+| 12 | 6 (knowledge boundary) | On a folder of 100,000 files on a current developer laptop, how many milliseconds does one call to `entriesUnder` take? Give a measured value and the machine and Node version it was measured on. |

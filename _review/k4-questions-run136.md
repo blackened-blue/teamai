@@ -1,0 +1,16 @@
+# teamai validation questions, run 136
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | In `src/source.ts`, `deriveSourceName` turns a git remote URL into a source name. For `https://github.com/acme/skills.git` it returns which string, and what does it return for `https://github.com/acme`? Say which part of the URL path it takes the name from. |
+| 2 | 1 (component responsibility) | In `src/resources/agents.ts`, both `selectAgentsForDirectory` and `resolveAgentsForDirectory` take the active namespaces into account. Which of the two decides that an active namespace agent replaces the root agent that shares its stem, and what does the other one return for that same pair of agents? |
+| 3 | 1 (component responsibility) | In `src/workflow/limits.ts`, `ownDeadline` computes when a step instance must settle. A workflow step has `on_limit: end_turn` and `timeout: 5m`, runs a prompt, and is not a `for_each` step or a workflow file. Does `ownDeadline` return a deadline for it? If so, from which value, and if not, why not? |
+| 4 | 2 (call relationships) | In `src/workflow/part-of-step.ts`, `judgeStepAttempt` calls `expire` on the run it reads. If the stored run file has a running step whose deadline has passed, does `judgeStepAttempt` write that expired state back to the stored run file? Explain from the code path. |
+| 5 | 2 (call relationships) | Which two source files under `src/` call `idleLimit`, the function in `src/workflow/limits.ts` that reads `workflows.idle_timeout`? |
+| 6 | 3 (allowed or refused) | An import runs on machine A while the import lock file for the same teamwiki was written by a process on machine B, with a different hostname. The lock's `startedAt` is 10 minutes ago and it has no run directory. Does `acquireImportLock` take the lock over, or does it refuse? If it refuses, which error does it throw? |
+| 7 | 3 (allowed or refused) | A team repo clone is checked out at a detached HEAD. Running `teamai import --from-repo <url> --output <dir>` writes into `<dir>/teamwiki`. Does the detached HEAD make this import refuse before it writes anything? Name the function that makes that decision and the reason it decides as it does. |
+| 8 | 4 (where data is stored) | Where does `acquireImportLock` keep the lock file for a teamwiki on disk? Give the directory, and say how the file name is derived, including what it is hashed from. |
+| 9 | 4 (where data is stored) | Where does `getSourceManifestPath` place a source's installation record on disk? Give the directory path and say which two values the file name is hashed from. |
+| 10 | 5 (error or failure) | If creating the import lock file fails with a permission error (not because the file already exists), does `acquireImportLock` throw? What does it log, and what does it still return to its caller? |
+| 11 | 5 (error or failure) | A member sets `workflows.idle_timeout` to `soon`. What does `idleLimit` return, which failure code does it carry, and does it throw? |
+| 12 | 6 (knowledge boundary) | On an Apple Silicon Mac with an SSD and no other process running, what is the median wall-clock time in milliseconds for `acquireImportLock` to return when no lock file exists yet? |

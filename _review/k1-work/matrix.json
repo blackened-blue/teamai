@@ -1,0 +1,401 @@
+{
+ "files_per_component": {
+  "Dev and verification": 134,
+  "Default resources": 3,
+  "Tool adapters": 150,
+  "Runtimes": 107,
+  "Git providers": 33,
+  "Shared utilities": 73,
+  "CLI core": 179,
+  "Hooks": 20,
+  "Codebase knowledge": 51,
+  "Resource sync": 45,
+  "Workflow engine": 131,
+  "Sessions and scoring": 97,
+  "Dashboard": 38
+ },
+ "edges": {
+  "Dev and verification -> CLI core": 18,
+  "Dev and verification -> Sessions and scoring": 7,
+  "Dev and verification -> Shared utilities": 22,
+  "Dev and verification -> Tool adapters": 21,
+  "Dev and verification -> Resource sync": 5,
+  "Dev and verification -> Workflow engine": 21,
+  "Dev and verification -> Runtimes": 24,
+  "Dev and verification -> Hooks": 1,
+  "Tool adapters -> Shared utilities": 101,
+  "Runtimes -> Shared utilities": 80,
+  "Runtimes -> Tool adapters": 34,
+  "CLI core -> Shared utilities": 618,
+  "CLI core -> Resource sync": 229,
+  "CLI core -> Tool adapters": 98,
+  "CLI core -> Workflow engine": 76,
+  "Hooks -> Shared utilities": 74,
+  "Hooks -> CLI core": 114,
+  "Codebase knowledge -> Shared utilities": 84,
+  "Codebase knowledge -> CLI core": 38,
+  "CLI core -> Hooks": 81,
+  "Resource sync -> Shared utilities": 143,
+  "Resource sync -> CLI core": 178,
+  "Resource sync -> Git providers": 4,
+  "Resource sync -> Sessions and scoring": 6,
+  "Resource sync -> Workflow engine": 7,
+  "CLI core -> Git providers": 28,
+  "Workflow engine -> CLI core": 183,
+  "Workflow engine -> Tool adapters": 94,
+  "Workflow engine -> Sessions and scoring": 28,
+  "CLI core -> Sessions and scoring": 59,
+  "CLI core -> Dashboard": 16,
+  "Sessions and scoring -> CLI core": 153,
+  "Sessions and scoring -> Tool adapters": 74,
+  "Sessions and scoring -> Workflow engine": 161,
+  "Hooks -> Resource sync": 14,
+  "Hooks -> Tool adapters": 23,
+  "Sessions and scoring -> Dashboard": 13,
+  "Dashboard -> Tool adapters": 12,
+  "Dashboard -> Shared utilities": 51,
+  "Dashboard -> CLI core": 75,
+  "Dashboard -> Sessions and scoring": 49,
+  "Dashboard -> Hooks": 1,
+  "Sessions and scoring -> Shared utilities": 133,
+  "Codebase knowledge -> Git providers": 7,
+  "Tool adapters -> Sessions and scoring": 4,
+  "Codebase knowledge -> Workflow engine": 10,
+  "Codebase knowledge -> Runtimes": 3,
+  "Tool adapters -> CLI core": 8,
+  "Tool adapters -> Runtimes": 1,
+  "Tool adapters -> Resource sync": 3,
+  "CLI core -> Runtimes": 2,
+  "Hooks -> Dashboard": 8,
+  "Hooks -> Sessions and scoring": 17,
+  "CLI core -> Codebase knowledge": 37,
+  "Codebase knowledge -> Resource sync": 1,
+  "Codebase knowledge -> Tool adapters": 1,
+  "Hooks -> Workflow engine": 5,
+  "Dashboard -> Resource sync": 23,
+  "Resource sync -> Tool adapters": 20,
+  "Resource sync -> Hooks": 8,
+  "Workflow engine -> Hooks": 10,
+  "Workflow engine -> Shared utilities": 223,
+  "Workflow engine -> Resource sync": 28,
+  "Sessions and scoring -> Resource sync": 9,
+  "Git providers -> CLI core": 10,
+  "Git providers -> Shared utilities": 42,
+  "Sessions and scoring -> Hooks": 1,
+  "Shared utilities -> CLI core": 39,
+  "Shared utilities -> Tool adapters": 5,
+  "Shared utilities -> Resource sync": 11,
+  "Shared utilities -> Dashboard": 1,
+  "Shared utilities -> Workflow engine": 1,
+  "Shared utilities -> Runtimes": 1,
+  "Sessions and scoring -> Runtimes": 1,
+  "Dashboard -> Workflow engine": 27,
+  "Dashboard -> Git providers": 2,
+  "Workflow engine -> Git providers": 2,
+  "Workflow engine -> Runtimes": 44
+ },
+ "examples": {
+  "Dev and verification -> CLI core": [
+   "vitest.windows.config.ts",
+   "scripts/tool-support.ts"
+  ],
+  "Dev and verification -> Sessions and scoring": [
+   "scripts/model-prices.ts",
+   "scripts/model-prices.ts"
+  ],
+  "Dev and verification -> Shared utilities": [
+   "scripts/model-prices.ts",
+   "scripts/agent-context-budget.ts"
+  ],
+  "Dev and verification -> Tool adapters": [
+   "scripts/tool-support.ts",
+   "scripts/tool-support.ts"
+  ],
+  "Dev and verification -> Resource sync": [
+   "scripts/agent-context-budget.ts",
+   "scripts/agent-context-budget.ts"
+  ],
+  "Dev and verification -> Workflow engine": [
+   "scripts/agent-context-budget.ts",
+   "scripts/verify/ledger.ts"
+  ],
+  "Dev and verification -> Runtimes": [
+   "scripts/verify/doctor.ts",
+   "scripts/verify/doctor.ts"
+  ],
+  "Dev and verification -> Hooks": [
+   "scripts/doc-checks/readme-matrix.ts"
+  ],
+  "Tool adapters -> Shared utilities": [
+   "packages/tool-agy/src/session-adapter.ts",
+   "packages/tool-agy/src/session-adapter.ts"
+  ],
+  "Runtimes -> Shared utilities": [
+   "packages/runtime-tools/src/confined.ts",
+   "packages/runtime-tools/src/confined.ts"
+  ],
+  "Runtimes -> Tool adapters": [
+   "packages/runtime-tools/src/confined.ts",
+   "packages/runtime-tools/src/confined.ts"
+  ],
+  "CLI core -> Shared utilities": [
+   "src/recall-toggle.ts",
+   "src/recall-toggle.ts"
+  ],
+  "CLI core -> Resource sync": [
+   "src/recall-toggle.ts",
+   "src/recall-toggle.ts"
+  ],
+  "CLI core -> Tool adapters": [
+   "src/recall-toggle.ts",
+   "src/env-reserved.ts"
+  ],
+  "CLI core -> Workflow engine": [
+   "src/recall-toggle.ts",
+   "src/git-hook.ts"
+  ],
+  "Hooks -> Shared utilities": [
+   "src/hook-command.ts",
+   "src/hooks-cmd.ts"
+  ],
+  "Hooks -> CLI core": [
+   "src/hook-command.ts",
+   "src/hooks-cmd.ts"
+  ],
+  "Codebase knowledge -> Shared utilities": [
+   "src/codebase-freshness.ts",
+   "src/codebase-freshness.ts"
+  ],
+  "Codebase knowledge -> CLI core": [
+   "src/codebase-freshness.ts",
+   "src/codebase-extract.ts"
+  ],
+  "CLI core -> Hooks": [
+   "src/git-hook.ts",
+   "src/agy-hook-io.ts"
+  ],
+  "Resource sync -> Shared utilities": [
+   "src/push.ts",
+   "src/push.ts"
+  ],
+  "Resource sync -> CLI core": [
+   "src/push.ts",
+   "src/push.ts"
+  ],
+  "Resource sync -> Git providers": [
+   "src/push.ts",
+   "src/push.ts"
+  ],
+  "Resource sync -> Sessions and scoring": [
+   "src/push.ts",
+   "src/push.ts"
+  ],
+  "Resource sync -> Workflow engine": [
+   "src/push.ts",
+   "src/push.ts"
+  ],
+  "CLI core -> Git providers": [
+   "src/clone.ts",
+   "src/clone.ts"
+  ],
+  "Workflow engine -> CLI core": [
+   "src/workflow-offers.ts",
+   "src/workflow-offers.ts"
+  ],
+  "Workflow engine -> Tool adapters": [
+   "src/workflow-offers.ts",
+   "src/workflow-drive.ts"
+  ],
+  "Workflow engine -> Sessions and scoring": [
+   "src/workflow-offers.ts",
+   "src/workflow-offers.ts"
+  ],
+  "CLI core -> Sessions and scoring": [
+   "src/status.ts",
+   "src/doctor.ts"
+  ],
+  "CLI core -> Dashboard": [
+   "src/mr-hint.ts",
+   "src/save-session.ts"
+  ],
+  "Sessions and scoring -> CLI core": [
+   "src/session-share.ts",
+   "src/session-share.ts"
+  ],
+  "Sessions and scoring -> Tool adapters": [
+   "src/session-share.ts",
+   "src/session-outcomes.ts"
+  ],
+  "Sessions and scoring -> Workflow engine": [
+   "src/session-share.ts",
+   "src/session-share.ts"
+  ],
+  "Hooks -> Resource sync": [
+   "src/hooks-cmd.ts",
+   "src/hook-handlers.ts"
+  ],
+  "Hooks -> Tool adapters": [
+   "src/hooks-cmd.ts",
+   "src/hermes-hooks.ts"
+  ],
+  "Sessions and scoring -> Dashboard": [
+   "src/session-trends.ts",
+   "src/session-outcomes.ts"
+  ],
+  "Dashboard -> Tool adapters": [
+   "src/dashboard-collector.ts",
+   "src/dashboard-collector.ts"
+  ],
+  "Dashboard -> Shared utilities": [
+   "src/dashboard-collector.ts",
+   "src/dashboard-collector.ts"
+  ],
+  "Dashboard -> CLI core": [
+   "src/dashboard-collector.ts",
+   "src/dashboard-collector.ts"
+  ],
+  "Dashboard -> Sessions and scoring": [
+   "src/dashboard-collector.ts",
+   "src/dashboard-collector.ts"
+  ],
+  "Dashboard -> Hooks": [
+   "src/dashboard-collector.ts"
+  ],
+  "Sessions and scoring -> Shared utilities": [
+   "src/session-to-task.ts",
+   "src/session-outcomes.ts"
+  ],
+  "Codebase knowledge -> Git providers": [
+   "src/import-mr.ts",
+   "src/import-mr.ts"
+  ],
+  "Tool adapters -> Sessions and scoring": [
+   "src/tool-registry.ts",
+   "src/tools.ts"
+  ],
+  "Codebase knowledge -> Workflow engine": [
+   "src/import-from-repo.ts",
+   "src/import-from-repo.ts"
+  ],
+  "Codebase knowledge -> Runtimes": [
+   "src/import-from-repo.ts",
+   "src/import-from-mr.ts"
+  ],
+  "Tool adapters -> CLI core": [
+   "src/launch-context.ts",
+   "src/launch-registry.ts"
+  ],
+  "Tool adapters -> Runtimes": [
+   "src/launch-context.ts"
+  ],
+  "Tool adapters -> Resource sync": [
+   "src/launch-context.ts",
+   "src/launch-context.ts"
+  ],
+  "CLI core -> Runtimes": [
+   "src/uninstall.ts",
+   "src/recall-provenance.ts"
+  ],
+  "Hooks -> Dashboard": [
+   "src/hook-dispatch-cli.ts",
+   "src/hook-dispatch-cli.ts"
+  ],
+  "Hooks -> Sessions and scoring": [
+   "src/hook-dispatch-cli.ts",
+   "src/hook-handlers.ts"
+  ],
+  "CLI core -> Codebase knowledge": [
+   "src/deep-enrich.ts",
+   "src/enrich-with-ai.ts"
+  ],
+  "Codebase knowledge -> Resource sync": [
+   "src/import-local.ts"
+  ],
+  "Codebase knowledge -> Tool adapters": [
+   "src/import-local.ts"
+  ],
+  "Hooks -> Workflow engine": [
+   "src/hook-handlers.ts",
+   "src/hook-handlers.ts"
+  ],
+  "Dashboard -> Resource sync": [
+   "src/dashboard.ts",
+   "src/dashboard.ts"
+  ],
+  "Resource sync -> Tool adapters": [
+   "src/pull.ts",
+   "src/pull.ts"
+  ],
+  "Resource sync -> Hooks": [
+   "src/pull.ts",
+   "src/pull.ts"
+  ],
+  "Workflow engine -> Hooks": [
+   "src/workflow-commands.ts",
+   "src/workflow/engine.ts"
+  ],
+  "Workflow engine -> Shared utilities": [
+   "src/workflow-commands.ts",
+   "src/workflow-commands.ts"
+  ],
+  "Workflow engine -> Resource sync": [
+   "src/workflow-published-runs.ts",
+   "src/workflow/parse.ts"
+  ],
+  "Sessions and scoring -> Resource sync": [
+   "src/benchmark/start.ts",
+   "src/benchmark/start.ts"
+  ],
+  "Git providers -> CLI core": [
+   "src/providers/mr-threads.ts",
+   "src/providers/types.ts"
+  ],
+  "Git providers -> Shared utilities": [
+   "src/providers/cnb/cnb-cli.ts",
+   "src/providers/cnb/cnb-cli.ts"
+  ],
+  "Sessions and scoring -> Hooks": [
+   "src/session-flow/captures.ts"
+  ],
+  "Shared utilities -> CLI core": [
+   "src/utils/learnings-roots.ts",
+   "src/utils/learnings-roots.ts"
+  ],
+  "Shared utilities -> Tool adapters": [
+   "src/utils/hook-output.ts",
+   "src/utils/tool-call.ts"
+  ],
+  "Shared utilities -> Resource sync": [
+   "src/utils/search-index.ts",
+   "src/utils/search-index.ts"
+  ],
+  "Shared utilities -> Dashboard": [
+   "src/utils/session-id.ts"
+  ],
+  "Shared utilities -> Workflow engine": [
+   "src/utils/import-lock.ts"
+  ],
+  "Shared utilities -> Runtimes": [
+   "src/utils/teamwiki-root.ts"
+  ],
+  "Sessions and scoring -> Runtimes": [
+   "src/scorers/score-attempt.ts"
+  ],
+  "Dashboard -> Workflow engine": [
+   "src/dashboard/benchmarks.ts",
+   "src/dashboard/benchmarks.ts"
+  ],
+  "Dashboard -> Git providers": [
+   "src/dashboard/self-improvement.ts",
+   "src/dashboard/self-improvement.ts"
+  ],
+  "Workflow engine -> Git providers": [
+   "src/workflow/pr-delivery.ts",
+   "src/workflow/pr-delivery.ts"
+  ],
+  "Workflow engine -> Runtimes": [
+   "src/workflow/workspace.ts",
+   "src/workflow/confined-place.ts"
+  ]
+ }
+}

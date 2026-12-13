@@ -1,0 +1,16 @@
+# teamai validation questions, run 81
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | When `teamai recall <query> --depth lookup` runs, which function decides the set of wiki pages it loads from the codebase knowledge wiki, and in which file is that function? Describe which pages `lookup` reads that `context` does not. |
+| 2 | 1 (component responsibility) | A person runs `teamai pull --force` in a checkout whose team repo has not changed since the last pull. Which check in the pull path does `--force` skip, which stored state record does that check read, and in which source file is the check? |
+| 3 | 1 (component responsibility) | For `teamai score --run <id> --scorer <name>`, which function in the score command module starts the teamai-score run, and which function decides whether the command starts a run, starts a try run, or prints a refusal envelope? |
+| 4 | 2 (call relationships) | Trace how `teamai models switch <profile>`, run without `--dry-run`, hands its work to the code that changes each agent's model settings. Name the function in the models command module that calls into the switch module, the function it calls there, and the lock that wraps the per-agent update. |
+| 5 | 2 (call relationships) | When `teamai contribute --session-id <id>` names a session on this machine, which function decides the platform written into the learning? Which function marks the session as contributed, and does that happen before or after the learning is saved to the pending queue? |
+| 6 | 3 (allowed or refused) | Can `teamai ci extract-mr --url <url> --mode write` run when no `--team-repo` is given? If it is refused, which function refuses it, and what exit status does the process end with? |
+| 7 | 3 (allowed or refused) | Can `teamai remove agents <name>` remove an agent when the bare name matches agents in two team namespaces and this machine has no placement record that resolves the name? If it is refused, what refuses it, what does the output say, and what exit status results? |
+| 8 | 4 (where data is stored) | `teamai status --all` lists the project data partitions. Which directory does that list come from, which function returns that directory, and what changes the home directory it resolves against when the command runs inside a workflow attempt's clone? |
+| 9 | 4 (where data is stored) | After `teamai benchmark report` finishes for a run, at what path is the run's benchmark record written, which function builds that path, and does the record file get written before or after the record is queued for publication? |
+| 10 | 5 (error or failure case) | With a readable team config, a query, and no `--check`, what happens when `teamai recall --depth <value>` is given a depth that is not `route`, `context` or `lookup`, and which module reports it to the user? |
+| 11 | 5 (error or failure case) | In a clone (not self mode, no `--dry-run`), if the team repo cannot be refreshed while `teamai remove agents <name>` runs, what is removed, which function reports the failure, and what exit status results? |
+| 12 | 6 (knowledge boundary) | On a laptop, roughly how many milliseconds does `teamai recall <query> --depth lookup` take against a codebase wiki of about 500 pages, measured from process start to the printed result? |

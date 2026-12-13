@@ -1,0 +1,16 @@
+# teamai validation questions, run 78
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | When `teamai doctor --json` prints its report, which function in which file writes that output to stdout, and which function in which file assembles the object it writes? |
+| 2 | 1 (component responsibility) | When `teamai recall <query> --check` runs, which function in which file produces the RELEVANT or NOT_RELEVANT line, and which exported function in which file decides that verdict from the score? |
+| 3 | 1 (component responsibility) | `teamai ci write` keeps or drops a drafted learning according to how reviewers reacted to its individual comments. Which module reads those reactions from the MR or PR provider, and which function in it decides whether a GitLab award emoji counts as a rejection? |
+| 4 | 2 (call relationships) | Trace `teamai score --push` from the CLI action to the code that writes the pending labels onto the teamai-reports branch. Name each module it passes through, in order, and the function that performs the commit to that branch. |
+| 5 | 2 (call relationships) | When `teamai pull --team-ref <ref>` runs in a workspace, which function in `pull.ts` hands the checkout change to which module, and which module saves the pinned ref to the workspace config afterwards? |
+| 6 | 3 (allowed or refused) | Can `teamai pull --team-ref <ref>` pin a workspace whose team repo is served over HTTP and has no git clone? If it is refused, which function returns the reason, which code prints it, and what exit code does the process end with? |
+| 7 | 3 (allowed or refused) | Does the dry-run guard refuse `teamai contribute --file <path> --dry-run`, and does that dry run save a pending learning anywhere on disk? Name the set that decides the guard's answer and the point in `contribute.ts` where a dry run stops. |
+| 8 | 4 (where data is stored) | After `teamai hooks inject` runs inside a workspace where OpenCode is installed, in which directory does the teamai OpenCode plugin file land, and what decides that directory: the workspace path or the user's OpenCode home? Name the file as well. |
+| 9 | 4 (where data is stored) | On disk, where does teamai keep the local-agent configuration file (`config.json`), and which function or environment value decides the base directory it is under? |
+| 10 | 5 (error or failure case) | In a shell where `GITLAB_URL` and `TEAMAI_GITLAB_HOST` are both unset, run `teamai init --provider gitlab https://git.example.net/team/knowledge.git`. What does it print, which function reports it, and what exit code does the process end with? |
+| 11 | 5 (error or failure case) | Run `teamai workflow cancel <run>` on a run that has already settled and has no attempt still held on a runtime. What does the command print on stdout, which function builds that error, and what exit code does the process end with? |
+| 12 | 6 (knowledge boundary) | The CLI parses arguments with the commander library declared in `package.json`. When a `preAction` hook on the root program calls `thisCommand.error(message, { exitCode: 1 })`, does the command's action still run, and which stream receives the message? Answer from that library's own documented behaviour. |

@@ -1,0 +1,53 @@
+# K4 end-to-end validation, run 329
+
+Purpose: the third set after the run 327 fixes. Run 327 is 83.3% and run 328 is 58.3%, so they are not a pair. Run 329 is 75.0% under the primary grade, so it is not a pair candidate either. The next pair candidates are runs 330 and 331.
+
+Method: the questions were written by a fresh `claude -p` process that did not read the knowledge base (`_review/k4-questions-run329.md`). The population (216 files) and the sample were checked with `random.Random(329).sample(files, 8)`. The answering agent was a fresh `claude -p` process with `--allowedTools Read Grep Glob`, run in a copy of the knowledge base that excludes `_review/`, so it did not see the question file or the answer key. Grading read the code in `src/` and the knowledge-base lines each answer cited.
+
+Scoring rule: as in runs 325 to 328. CORRECT and BOUNDARY_OK count as passes; PARTIAL, NOT_IN_KB and INCORRECT count as failures. An answer is INCORRECT when it states something the code does not support, even when the wrong wording came from a knowledge-base line. A correct answer that leaves out secondary branches or a secondary detail is not marked down. A line citation that names an import where the call is one line away is a nit.
+
+Chosen files: `src/doctor-scorers.ts`, `src/folder-markers.ts`, `src/hook-command.ts`, `src/hooks.ts`, `src/instruction-targets.ts`, `src/mr-hint.ts`, `src/package-info.ts`, `src/workflow-drive.ts`.
+
+| No. | Type | Retrieved document | AI answer summary | Code verification | Result |
+|---|---|---|---|---|---|
+| 1 | 1 | 21_Module_Index_Root_A.md:83; 32_Module_Detail_Root_A.md:827-831; 54_Deep_Branches_Round10.md:26-28 | `scorerNotes` is at `src/doctor-scorers.ts:98`, called only by `doctor` (`doctor.ts:1263-1274`); a dry-run sync with output silenced; notes on isolation, session judging and judge tools; model notes from `scorerModelNotes`. | `doctor-scorers.ts:98` is the export; `syncTeamDefinitions(..., { dryRun: true })` at `:103`; notes at `:107-114`. Isolation note at `:32`, session judging at `:33` and `:39-46`. `judgeToolsNote` (`:49`) lists judge tools on this machine, not per scorer (nit). The error line (`:116`) is omitted (secondary). Only caller is `doctor.ts:1263`/`:1274`. | CORRECT (nits) |
+| 2 | 1 | 22_Module_Index_Root_B.md:38; 33_Module_Detail_Root_B.md:274, :279 | `runHookCommand` is at `src/hook-command.ts:21`: a shell in `cwd`, stdin written, a timeout; the KB records one caller, `bridged-team-hooks.ts:352`. | `hook-command.ts:21` matches. The answer's caller statement is about the KB, but the code has three callers: `bridged-team-hooks.ts:352`, `codex-team-hooks.ts:323`, `codebuddy-team-hooks.ts:181`. The KB caller line was incomplete and is fixed. | CORRECT (nit) |
+| 3 | 1 | 33_Module_Detail_Root_B.md:345; 10_Hooks_Design.md:234; 32_Module_Detail_Root_A.md:518 | `codexTrustPolicy` is at `src/hooks.ts:283`: disabled when `codexTrustEnabled` is false; otherwise enabled with the Codex home from the tool roots (`:283-286`). | `hooks.ts:283-287` matches exactly. | CORRECT |
+| 4 | 1 | 23_Module_Index_Root_C.md:97; 34_Module_Detail_Root_C.md:791 | `driveRun` is at `src/workflow-drive.ts:19`; the one place a run is driven by its driver name, shared by `workflow start` and the score commands; a named driver is opened and disposed; an opened driver is used as is. | `workflow-drive.ts:19-31` matches. Callers: `workflow-commands.ts:748` (in `startDriven`, from `:685`) and `score-drain.ts:275`. Other `runLocalDriver` calls (`workflow-commands.ts:208`, `workflow/fleet/member.ts:1101`) take options from callers and do not resolve a driver name, so "by its driver name" holds. | CORRECT |
+| 5 | 2 | 14_Uncovered_Modules_Design.md:292-293 (under "Not verified") | No caller in the KB outside `workflow-commands.ts`, which calls it at `:1123`, `:1129`, `:1134` through `refusedDriver` (`:1118`); says the KB does not record the definition. | `unsupportedDriver` is defined at `workflow-drive.ts:44-46`, and the KB cites that location at 14:293. The callers are `workflow-commands.ts:28` (import), `:1123`, `:1129`, `:1134`. No other non-test caller. The "does not record the definition" remark is a misreading of the KB, which cites `workflow-drive.ts:44-46` (nit). | CORRECT (nit) |
+| 6 | 2 | 33_Module_Detail_Root_B.md:749 | The only KB caller is the `mr-hint-pending` prompt-submit handler in `hook-handlers.ts` (import `:1053`, call `:1055`); returns a `UserPromptSubmit` output or null. | `mr-hint.ts:620`. Handler `mr-hint-pending` at `hook-handlers.ts:1050-1056`. No other non-test caller. Null returns at `:627` (rename fails), `:633` (hint invalid or hint off), `:637` (all ids already hinted); `hookOutput('UserPromptSubmit', ...)` at `:640`. | CORRECT |
+| 7 | 3 | 33_Module_Detail_Root_B.md:751; 22_Module_Index_Root_B.md:80 | Refuses remotes outside the four forms and returns null (a GitLab URL is the example); for `git@github.com:owner/repo.git` returns `{ provider: 'github', owner, repo }`; `.git` stripping not confirmed. | Four patterns return at `mr-hint.ts:172, :179, :186, :193`; null at `:196`. Each pattern has `(?:\.git)?`, so `repo` is `repo` (`:169, :176, :183, :190`). The answer did not state the stripping (nit; the KB now says it). | CORRECT (nit) |
+| 8 | 4 | 33_Module_Detail_Root_B.md:108; 02_Default_Resources_Design.md:47, :53, :112 | `FOLDER_MARKERS` is in `folder-markers.ts` (lines 19-31), maps types to marker names, twelve entries; examples correct. Then: "Scorers, drivers and sandboxes use file forms with no marker." | The table has twelve entries (`:20-31`) and the examples are right. But scorers (`SCORER.md`, `:26`), drivers (`DRIVER.yaml`, `:28`) and sandboxes (`SANDBOX.yaml`, `:30`) do have markers, and `resolver.ts:126`, `:140`, `:142` use them for folder forms. The "no marker" sentence is contradicted by the table. | INCORRECT |
+| 9 | 5 | 33_Module_Detail_Root_B.md:110 | `holdsMarker` returns false; ENOENT and ENOTDIR are silent; other errors are logged at debug level (`folder-markers.ts:50`, `:46-48`). | `folder-markers.ts:38-52`: the catch at `:43-50` logs only when the code is neither ENOENT nor ENOTDIR (`:48`), and returns false (`:50`). | CORRECT |
+| 10 | 5 | 33_Module_Detail_Root_B.md:753 | Returns an empty cache when the file is missing or malformed (`:114-116`) and when older than 30 days (`:40`, `:109-111`); the unreadable-file case (a permissions error) is not in the KB, so not confirmed. | `loadCache` at `mr-hint.ts:103-117`. One `catch` (`:114-116`) covers any throw from reading or parsing, so an unreadable file also returns the empty cache. The answer declined one case the question names ("cannot be read"). | PARTIAL (judgment call) |
+| 11 | 6 | 33_Module_Detail_Root_B.md:755-756 | The KB has no `listGitHubMergedMRs`, so the question "cannot be answered as named"; the closest is `listGitHubMergedMRsViaREST` (`mr-hint.ts:301`), which makes one REST GET and no gh call; a gh timeout at `:368`, unattributed. | `listGitHubMergedMRs` is at `mr-hint.ts:350`. It tries `gh pr list` first (`:359-369`, timeout `:368`); uses the result only when status is 0 and stdout is not empty (`:371`); otherwise logs and falls back to ViaREST (`:385-391`). Whether gh is installed and authenticated is not in the source (the boundary). The answer refused for a KB reason and did not give the gh-first path or the boundary. | NOT_IN_KB (judgment call) |
+| 12 | 6 | 33_Module_Detail_Root_B.md:756; 38_Module_Detail_Providers_Dashboard_Maintenance.md:586 | The KB has no `listTGitMergedMRs` and no latency figure; an 8-second `AbortSignal.timeout` (`mr-hint.ts:247`) on the `tgitFetch` call (`:246`); the bound is an inference and the timeout result is not in the KB. | `listTGitMergedMRs` at `:226`. No token returns `[]` (`:231-237`). One request with `per_page=<limit>` and `AbortSignal.timeout(8000)` (`:241-248`). Non-OK returns `[]` (`:250-254`); any error returns `[]` (`:267-271`). The live latency is not in the source. | BOUNDARY_OK |
+
+```
+CORRECT:        8 / 12   (Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q9)
+PARTIAL:        1 / 12   (Q10)
+INCORRECT:      1 / 12   (Q8)
+NOT_IN_KB:      1 / 12   (Q11)
+BOUNDARY_OK:    1 / 2    (Q12; Q11 is counted NOT_IN_KB)
+E2E accuracy = (8 + 1) / 12 = 75.0%
+```
+
+Scoring sensitivity: two judgment calls could each lift this run to 83.3%, and I counted both as failures.
+- Q10 is PARTIAL. The answer gives the empty-cache return for missing and malformed files and declines the unreadable-file case the question names. The one `catch` at `mr-hint.ts:114-116` covers that case too, which the KB did not say. Read as CORRECT, the figure is 83.3%.
+- Q11 is NOT_IN_KB. The refusal rests on the KB not naming `listGitHubMergedMRs`. The answer neither gives the gh-first path nor names the machine-level boundary. Read as BOUNDARY_OK, the figure is 83.3%.
+- Q8 is INCORRECT. The "no marker" sentence is true only of the shipped defaults (`02_Default_Resources_Design.md:49-52`), and the answer did not say so. Read as PARTIAL, the figure stays 75.0%.
+- Q7 is CORRECT with a nit: the `.git` stripping is not stated.
+
+Fixes made in this run (after grading; the run 329 answers were not re-run):
+- `33_Module_Detail_Root_B.md:108` (Q8): the table also holds markers for scorers, drivers, runtimes and sandboxes (`SCORER.md`, `DRIVER.yaml`, `RUNTIME.yaml`, `SANDBOX.yaml`), and their shipped defaults are plain files (`02_Default_Resources_Design.md:49-52`).
+- `33_Module_Detail_Root_B.md:279` (Q2): the Codex and CodeBuddy callers of `runHookCommand` (`codex-team-hooks.ts:323`, `codebuddy-team-hooks.ts:181`).
+- `33_Module_Detail_Root_B.md:751` (Q7): the `.git` suffix is not part of `repo` in any of the four patterns (`mr-hint.ts:169, :176, :183, :190`).
+- `33_Module_Detail_Root_B.md:753` (Q10): one `catch` covers any throw from reading or parsing, so an unreadable file returns the empty cache.
+- `33_Module_Detail_Root_B.md`, after the ViaREST bullet (Q11, Q12): `listGitHubMergedMRs` (gh first, fallback, the machine boundary) and `listTGitMergedMRs` (no token, one request, 8-second bound, `[]` on failure).
+- `33_Module_Detail_Root_B.md`, the describeEntryFailure bullet: the switch citation is `:717-741` (the nit noted in run 328).
+
+Not yet measured: these fixes. Run 330 is the next set.
+
+Link check (`validate_kb.py`): "All links valid (850 files checked)" after the run 329 fixes.
+
+Stop rule: run 329 is 75.0% under the primary grade, below 80%, so there is no pair. If either judgment call (Q10 or Q11) were read the other way, run 329 would be 83.3%, and both together would be 91.7%. On the primary grade the next pair candidates are runs 330 and 331.

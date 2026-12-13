@@ -1,0 +1,38 @@
+# teamai K4 E2E validation, run 22
+
+Baseline commit: `56fabd9e8e7493efc140133ed095131e6ef26f8f`. Answers come from the knowledge base only. Code checks used Grep and Read on the repository, read only.
+
+| No. | Type | Retrieved document | AI answer summary | Code verification (file:line) | Result |
+|---|---|---|---|---|---|
+| 1 | 1 (component responsibility) | 08_Workflow_Engine_Design.md, Project Overview point 2 (line 27) | Six action keys: command, prompt, prompt_file, answer, answer_file, workflow. The KB gives no internal name for prompt_file and answer_file. | src/workflow/types.ts:241 (`STEP_ACTIONS` maps `prompt_file` to `promptFile` and `answer_file` to `answerFile`) | PARTIAL |
+| 2 | 1 (component responsibility) | 15_Additional_Modules_Design.md, Skill exclusion (lines 194-199); 17_CLI_Behaviour_Sync_and_Setup.md, section 7.3 | `skill exclude list` shows names kept out of this user's sync (skills and MCP servers), built by `excludeList`. | src/exclude.ts:36-49; src/index.ts:361-377 | CORRECT |
+| 3 | 1 (component responsibility) | 17_CLI_Behaviour_Sync_and_Setup.md, sections 2.2 (line 148) and 8 (lines 523-530) | KB does not say which fields the roster merge keeps or overwrites. It notes that `members` only lists, and that registration runs in init. | src/init.ts:2736-2739 (`mergeMemberConfig` call; merge rules not in the KB); src/members.ts:159-177 (list only). The question's premise is wrong: `members` does not register. | NOT_IN_KB |
+| 4 | 2 (call relationships) | 06_Codebase_Knowledge_Design.md, Project Overview points 3 and 6 (lines 23-24); section at line 124 | The `finish` step rebuilds router.md and index.md. It runs once for a batch. The reason is not given. | src/import-from-repo.ts:425 (`finish`), :449-451 (batch rebuild, with the comment "Rebuilt once for the batch..."); src/import-codebase.ts:682 (`refreshTeamwikiIndexes`). Finish is a top-level step after `for_each` (workflows/teamai-import-from-repo/WORKFLOW.yaml:93-97), though 06 line 24 lists it as per item. | PARTIAL |
+| 5 | 2 (call relationships) | 14_Uncovered_Modules_Design.md, Doctor sweep and Retention (lines 39, 49-53, 65-70); 35_Module_Detail_Workflow_Core.md, retention.ts | `doctor --fix` sweeps non-running runs whose retention has elapsed since settle, keeping PR branches. The retention value is resolved in retention.ts. | src/doctor.ts:1137-1140 (`sweepRunLeftovers` calls `sweepLeftovers`); src/workflow/leftovers.ts:680, 688, 691 (loop and due check); src/workflow/retention.ts:58-65 (`resolveRetention`) | CORRECT |
+| 6 | 2 (call relationships) | 09_Sessions_and_Scoring_Design.md, Flow A (lines 107-108); 19_CLI_Behaviour_Workflows_and_Scoring.md, section 5 (line 348); 28_Module_Index (line 101) | A scorer file with `--session` starts `teamai-try-scorer`. The driver is `--driver`, else `workflows.driver`, else local. | src/score-commands.ts:194 (`tryFiles`), :264-265, :344-351 (`startTry`, `TRY_SCORER_WORKFLOW`); src/workflow-commands.ts:2198-2209 (`shortcutDriver`: `--driver`, then `driveByDefault`) | CORRECT |
+| 7 | 3 (allowed or refused in a state) | 18_CLI_Behaviour_Machine_and_Hooks.md, section 6 (lines 73-95) and Conventions (line 31) | `remove` cannot confirm without a terminal. A script must pass `--force`. Without a TTY it prints "Cancelled". | src/remove.ts:286-291 (`--force` skips the prompt; a refusal prints Cancelled and returns with no exit code set); src/index.ts:417-419 (`--force` option); src/utils/prompt.ts:27-31 (`isInteractive`) | CORRECT |
+| 8 | 3 (allowed or refused in a state) | 09_Sessions_and_Scoring_Design.md, Common Issues (line 168); 19_CLI_Behaviour_Workflows_and_Scoring.md, Agent gating (line 75) | No. An agent session cannot start a score. It is refused with `invoke_denied`, and the message tells the person to run the command in their own terminal. | src/score-commands.ts:295-296 (`insteadOf`), :323; workflows/teamai-score.yaml:4 (`invoke: deny`); src/workflow/protocol.ts:244-247, :277-310 (`invokeRefusal`, `invoke_denied`) | CORRECT |
+| 9 | 4 (where data is stored) | 17_CLI_Behaviour_Sync_and_Setup.md, section 1 (line 106) and Data table (lines 210-211) | User scope writes `~/.teamai/config.yaml`. Project scope writes `<projectRoot>/.teamai/config.yaml`. | src/init.ts:2951 (`saveLocalConfigForScope` for project), :2964 (`saveLocalConfig` for user); src/types.ts:1988-1990 (`getUserConfigPath`), :3962-3972 (`getTeamaiHome`). The KB calls the second scope "workspace"; the code calls it "project". | CORRECT |
+| 10 | 4 (where data is stored) | 33_Module_Detail_Root_B.md, import-iwiki.ts (line 373); 37_Module_Detail_WikiEngine_Benchmark_CI.md (line 490) | graph-index.json is written at graphPath by `reconcileIwikiWithCodebase`. Duplicate edges are removed by the key from\|to\|relation, which the KB attributes to `mergeGraphs`. | src/import-iwiki.ts:257 (graphPath), :340-347 (inline dedupe on from\|to\|relation), :353 (write, only when new edges exist). This path does not call `mergeGraphs`. | PARTIAL |
+| 11 | 5 (error or failure case) | 14_Uncovered_Modules_Design.md, Retention (lines 50-52); 35_Module_Detail_Workflow_Core.md, retention.ts (line 784) | teamai warns `Ignoring workflows.retention in <file>` and the next level decides. The default 14d applies if no level is valid. | src/workflow/retention.ts:13 (`DEFAULT_RETENTION = '14d'`), :19-25 (`parseRetention`), :62 (warning text); src/workflow/kept-setting.ts:22-29 (level order); src/utils/duration.ts:1, :5-9 (`two weeks` does not match the regex) | CORRECT |
+| 12 | 6 (knowledge boundary) | None. KB has no V8 Liftoff or TurboFan content. 37_Module_Detail_WikiEngine_Benchmark_CI.md (line 647) mentions only a teamai V8 flag on Node 24+. | The KB does not cover V8 tier promotion or the `--liftoff-only` behaviour. It declines. | Not checked against code (excluded by instruction). | BOUNDARY_OK |
+
+## Statistics
+
+- CORRECT: 7/12 (Nos. 2, 5, 6, 7, 8, 9, 11)
+- PARTIAL: 3/12 (Nos. 1, 4, 10)
+- INCORRECT: 0/12
+- NOT_IN_KB: 1/12 (No. 3)
+- BOUNDARY_OK: 1/1 (No. 12)
+- BOUNDARY_FAIL: 0/1
+- E2E accuracy = (CORRECT + BOUNDARY_OK) / 12 = (7 + 1) / 12 = 66.7%
+
+## Knowledge base gaps (general)
+
+1. **Component design documents (08, 35):** the workflow step keys are listed as YAML keys only. The internal field names that the parser uses (for example `promptFile`, `answerFile`, from `src/workflow/types.ts:241`) are not recorded.
+2. **Import component (06, lines 23-24):** the list of per-item steps includes `finish`. In the workflow, the batch `finish` runs once after `for_each`. The document also does not record why the index rebuild runs once per batch, which is stated in a code comment.
+3. **Member roster (17, section 8; 15):** the rules that `mergeMemberConfig` applies when a member is re-registered are not documented anywhere. The KB also does not say that `members` only lists.
+4. **iWiki import (33, 37):** the document says the graph is written to graphPath, but not that the write happens only when new edges are added. The dedupe key is attributed to `mergeGraphs` in 37, but the iWiki path dedupes inline (`src/import-iwiki.ts:340-347`).
+5. **Scope naming (17, lines 106, 210-211):** the KB calls the `<projectRoot>/.teamai` scope "workspace". The code names it "project" (`src/types.ts:3962`, `src/init.ts:2951`). The path is right; the name is not.
+6. **Score refusal (09, line 168):** the KB says agent sessions cannot start `teamai score`, but it does not name the `invoke_denied` code or the `invoke: deny` setting in `workflows/teamai-score.yaml:4`.
+7. **Out of scope by design:** V8 internals and third-party runtime details are not covered, and the KB declines them correctly (Q12).

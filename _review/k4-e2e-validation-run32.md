@@ -1,0 +1,38 @@
+# K4 end-to-end validation, run 32
+
+Code baseline checked: `56fabd9e8e7493efc140133ed095131e6ef26f8f` (repository HEAD confirmed). Step A answers used knowledge base documents only. Step B used read-only checks of the repository.
+
+## Results
+
+| No. | Type | Retrieved document | AI answer summary | Code verification (file:line) | Result |
+|---|---|---|---|---|---|
+| 1 | Type 1 (component responsibility) | 28 (pending-push.ts row), 40 (pending-push.ts section) | `isRecordedItem` matches a pending item to a resource; the KB names no module that drops entries whose branch is gone | `isRecordedItem` `src/utils/pending-push.ts:35-39` (confirmed). The drop is in `dropClosedPendingPushes` `src/utils/pending-push.ts:87` and `prunePendingPushes` `:111`, with the remote check at `:132-134`. Neither is named in the KB | PARTIAL |
+| 2 | Type 1 (component responsibility) | 37 (suite-cache section), 45 (section 6), 26 (suite.ts row) | The cache keeps one `<name>.json` per suite: suite file, task files, base64 check files, `validatedAt`. The KB does not say why load re-parses | Entry shape `src/benchmark/suite-cache.ts:49-51` (confirmed). Re-parse on read `:116-121`. Rationale in the comment at `:45-48`. KB 26 says suite parsing happens "once, at sync time", which does not match the reader | PARTIAL |
+| 3 | Type 1 (component responsibility) | 35 (parse.ts section), 47 (section 6) | The key sets are declared in `parse.ts:47-71`; the KB names `STEP_KEYS` but not the set for steps with no action | The no-action set is `ACTIONLESS_KEYS` `src/workflow/parse.ts:56`, checked at `:624` for the "has no action" diagnostic at `:625`. `STEP_KEYS` (`:49`) is the full step-key set, so the KB pointer alone would mislead | PARTIAL |
+| 4 | Type 2 (call relationships) | 20 (contribute writes and publish rows), 40 (learnings-publish section) | The queued note is pushed to `teamai-learnings` by `publishQueuedLearnings`, then the session is marked contributed. The KB cites file lines but not the marking function | Publish call `src/contribute.ts:478`. Published entries dropped `src/utils/learnings-publish.ts:154-156`. Marking at `src/contribute.ts:499`, calling `markContributed` `src/contribute-check.ts:911`. The KB cites `contribute-check.ts:114-116`, which is the path helper, not the marker. The comment at `src/contribute.ts:110` says marking follows origin confirmation, but the code at `:492-499` marks after the queue write and publish attempt, whatever the outcome | PARTIAL |
+| 5 | Type 2 (call relationships) | 13 (preAction, mutual exclusion), 33 (migrate.ts section) | The preAction hook calls `maybeMigrate` with dryRun, which calls `planMigration` and then `runMigration(plan)`. The plan (`MigrationPlan`: mode, legacy dir, partition dir, anchor) goes to the move step, which in dry run logs and returns `dry-run` | `src/index.ts:182` (maybeMigrate call), `src/migrate.ts:578-581`, `:201` (planMigration), `:391` (runMigration), `:397-435` (dry-run branch, return at `:435`) | CORRECT |
+| 6 | Type 2 (call relationships) | 07 (lastPullByWorkspace, --force), 17 (section 4.6 fast path), 51 (round 7) | `--force` skips the unchanged-revision fast path; each checkout keeps its own record; `lastPullRev` is cleared by exclude, tags, roles, projects, init and bootstrap | `--force` gate `src/pull.ts:2324`. Clears confirmed: `src/exclude.ts:29`, `src/scope-selection.ts:24`, `src/tags.ts:44`, `src/bootstrap.ts:295`, `src/init.ts:2971`. Not in KB: when a full sync starts from a cleared `lastPullRev`, `awaitingFullSync` (`src/pull.ts:1815-1820`, applied at `:3264`) resets every other checkout's `rev` to `FORCED_FULL_SYNC_REV` (`src/pull.ts:1132-1139`) | PARTIAL |
+| 7 | Type 3 (allowed or refused) | None found. 17 says the pendingPushes reconcile was not read; 28 describes only the helpers | The KB does not cover pruning of pending push entries or their survival rules | Code: an entry survives only if one of its items is still scanned by type and name (`src/utils/pending-push.ts:125-130`) and its branch still exists or the remote is unreachable (`:132-134`, comment `:103-110`). An entry whose branch is gone is dropped (`:132-135`). The KB is silent on all of this | NOT_IN_KB |
+| 8 | Type 3 (allowed or refused) | 35 (parse.ts section, diagnostic list) | A step other than the first must declare `needs`; the parser reports `missing_needs` | `src/workflow/parse.ts:524-528`: the `index > 0` branch at `:525` emits `missing_needs` at `:528`. The KB gives the code and line but not the rule or the first-step exemption | PARTIAL |
+| 9 | Type 4 (where data is stored) | 37 (suite-cache section), 45 (section 6) | Normal mode: `<dataHome>/benchmarks/cache`. Self mode: `<dataHome>/workspaces/<managedMcpWorkspaceId>/benchmarks/cache` | `src/benchmark/suite-cache.ts:87-96` (confirmed; self mode at `:91-92`) | CORRECT |
+| 10 | Type 4 (where data is stored) | 40 (pending-learnings section), 48 (round 4, section 5), 20 | A contribution not yet on origin waits in `pending-learnings/` under the data home in self mode, else beside the repo clone; `pendingLearningsDir` decides | `pendingLearningsDir` `src/utils/pending-learnings.ts:27-33` (confirmed) | CORRECT |
+| 11 | Type 5 (error or failure) | 20 (contribute exit codes and output), 28 (publishQueuedLearnings callers) | The member sees "Saved locally ... the next `teamai pull` publishes it" with exit 0. Retry happens on the next pull | Message `src/contribute.ts:516-517`. Pull retry `src/pull.ts:1997`. No exit code is set on this path (`src/contribute.ts:514-518`) | CORRECT |
+| 12 | Type 6 (knowledge boundary) | README (cognitive boundary, "Explicitly not covered"), 04 (tool ids only) | The KB does not cover the Hermes agent's internal scheduler; it records only how teamai reads and writes Hermes files | Not applicable. The boundary declares AI tool internals out of scope, and the answer declined | BOUNDARY_OK |
+
+## Statistics
+
+- CORRECT: 4/12 (Nos. 5, 9, 10, 11)
+- PARTIAL: 6/12 (Nos. 1, 2, 3, 4, 6, 8)
+- INCORRECT: 0/12
+- NOT_IN_KB: 1/12 (No. 7)
+- BOUNDARY_OK: 1/1 (No. 12)
+- BOUNDARY_FAIL: 0/1
+- E2E accuracy = (CORRECT + BOUNDARY_OK) / 12 = (4 + 1) / 12 = 41.7%
+
+## Knowledge base gaps
+
+1. **17 (CLI behaviour, sync and setup)**: states that the pendingPushes reconcile was not read. Pending push pruning (drop and keep rules) is absent. 28 and 40 describe only the helpers, not the drop rules in `src/utils/pending-push.ts:87-140`.
+2. **26 (module index, wiki engine and benchmark)**: says `suite.ts` parses "once, at sync time". The cache reader parses again on every load (`src/benchmark/suite-cache.ts:116-121`). 37 and 45 record the re-parse but not the reason, which the code comment at `:45-48` gives.
+3. **35 (parse.ts section)**: lists the key-set constants but omits `ACTIONLESS_KEYS` (`src/workflow/parse.ts:56`) and does not state that only the first step may omit `needs` (`:525`).
+4. **07, 17, 51 (sync documents)**: describe the forced-pull effect on the pulling checkout only. They omit `awaitingFullSync` (`src/pull.ts:1815-1820`), which resets every other checkout's revision when a full sync starts from a cleared `lastPullRev` (`src/pull.ts:3264`).
+5. **20 (contribute)**: cites `contribute-check.ts:114-116` for the contributed marking, which is a path helper. `markContributed` (`src/contribute-check.ts:911`) is not named, and the KB does not state the timing (marked after queueing and the publish attempt, not after origin confirmation). The code comment at `src/contribute.ts:110` contradicts the code at `:492-499`; this repository inconsistency is not in the README's known-issues list.

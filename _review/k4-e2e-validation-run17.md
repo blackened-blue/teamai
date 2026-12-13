@@ -1,0 +1,38 @@
+# K4 E2E validation, run 17
+
+Code baseline checked: `56fabd9e8e7493efc140133ed095131e6ef26f8f` (read only). Question set: `_review/k4-questions-run17.md`.
+
+| No. | Type | Retrieved document | AI answer summary | Code verification (file:line) | Result |
+|---|---|---|---|---|---|
+| 1 | Type 1 (component responsibility) | 21_Module_Index_Root_A.md; 20_CLI_Behaviour_Knowledge_and_Dashboard.md §5.3 | Owns the steps of the default deep-enrich workflow (plan, write, graph, finish, publish); progress is kept in `_review/progress.json` under the evidence directory. | src/deep-enrich.ts:13 (phases), :177-181 (`_review`, `progress.json`, path), :15 (comment: written only by saveProgress) | CORRECT |
+| 2 | Type 1 (component responsibility) | 21_Module_Index_Root_A.md; 18_CLI_Behaviour_Machine_and_Hooks.md (`env list`, Secrets) | Lists each variable with its resolved value and source and each secret with its source, never the value; variables are masked by src/resources/env.ts. | src/env-listing.ts:13 (imports `secretState`), :15 (imports `maskEnvValue`), :99 (variable masked unless `--reveal`), :115 (secret shows state only); src/resources/env.ts:147 | PARTIAL: the KB ties hiding to resources/env.ts, which the code applies to variables only. Secrets show a state from `secretState` (env-resolution), a helper the KB does not name. |
+| 3 | Type 1 (component responsibility) | 09_Sessions_and_Scoring_Design.md (Flow A, steps 5-6) | The `plan` step runs `teamai score plan` on the host and outputs the groups; the `score` step iterates those groups with `for_each`. | workflows/teamai-score.yaml:27-36 | CORRECT |
+| 4 | Type 2 (call relationships) | 17_CLI_Behaviour_Sync_and_Setup.md (pull dry run); 20_CLI_Behaviour_Knowledge_and_Dashboard.md §3.1 (publish, lock, remnants) | `pull --dry-run` reaches the publish step as a preview: it takes no lock and the remnant move is skipped. The KB does not record the hand-off. | src/pull.ts:1997 (`publishQueuedLearnings(..., { holdsSyncLock: true, dryRun })`), :1999-2001 (dry run only logs "Would publish"); src/utils/learnings-publish.ts:65-86 (no lock under a preview) | PARTIAL: the preview behaviour matches the KB. The pull.ts:1997 call and its `holdsSyncLock` argument are not in the KB. |
+| 5 | Type 2 (call relationships) | 20_CLI_Behaviour_Knowledge_and_Dashboard.md §3.3; 34_Module_Detail_Root_C.md (recall-toggle.ts) | `recall disable` removes the teamai-recall rule and agent through recall-toggle code (recall-toggle.ts:146-162, :30-96). The KB names no second caller. | src/recall-toggle.ts:30 (`removeRecallAgentAndRule`), :77-78, :146-159; reuse at src/pull.ts:1030-1031 (via `removeRecallFilesQuietly`), called at src/pull.ts:2409 and :3130 | PARTIAL: the helper's behaviour is covered. Its reuse by pull's recall-off cleanup is not in the KB. |
+| 6 | Type 2 (call relationships) | 45_Deep_Branches_Config_Stores_Ledger.md (`deliveredMembers`); 23_Module_Index_Root_C.md | `readWorkspaceChildren` attaches children to the in-memory config, and `deliveredMembers` returns the workspace selection then each child's. The workspace does not pull a child, so the child keeps updating itself. | src/workspace-children.ts:4-5 (header: never pulls a child; "a child keeps updating itself"), :140-144 (`deliveredMembers`) | CORRECT |
+| 7 | Type 3 (allowed or refused) | 33_Module_Detail_Root_B.md (git-hook.ts) | teamai does not write its git hook when `core.hooksPath` is set (blocked, reason `hooks-path`). The KB does not record what `doctor` advises. | src/git-hook.ts:21 (header: "`doctor` advises"), :257-260 (blocked `hooks-path`), :198-204 (advice text) | PARTIAL: the refusal is correct. The doctor advice (commit the hook lines to the hook manager, or upgrade Git) is not in the KB. |
+| 8 | Type 3 (allowed or refused) | 14_Uncovered_Modules_Design.md §6; 13_CLI_Core_Design.md (BR-03) | No. A command outside the preview allowlist is refused with exit 1 and "teamai <command> has no --dry-run preview, nothing was run". | src/dry-run-guard.ts:192-194 (message), :197-220 (`dryRunRefusal`); src/index.ts:155-158 (exit 1) | CORRECT |
+| 9 | Type 4 (where data is stored) | 34_Module_Detail_Root_C.md (recall-toggle.ts, types.ts); 20_CLI_Behaviour_Knowledge_and_Dashboard.md §3.3 | The on/off setting is stored as `recallEnabled` in the member's local config. `isRecallEnabled` reads it after the env kill switch and before the team setting. The KB does not say which file each scope writes. | src/types.ts:320-329 (`isRecallEnabled`; :325 env kill switch, :327 `recallEnabled`); src/recall-toggle.ts:155-156, :194-195 (`saveLocalConfigForScope(updated, localConfig.scope, ...)`) | PARTIAL: the field and the reader are correct. The scope-to-file mapping is missing from the KB. |
+| 10 | Type 4 (where data is stored) | 20_CLI_Behaviour_Knowledge_and_Dashboard.md §5.3 (Writes); 32_Module_Detail_Root_A.md (deep-enrich.ts) | Progress is written under `teamwiki/evidence/code/<project>/_review/progress.json`. The KB does not name the only writer. | src/deep-enrich.ts:177-181 (path), :206-208 (`saveProgress`), :15 (comment: "written only by saveProgress") | PARTIAL: the location is correct. The sole-writer claim is missing. The KB cites :206-209, which is `saveProgress`, but does not name it. |
+| 11 | Type 5 (error or failure) | 20_CLI_Behaviour_Knowledge_and_Dashboard.md §2 (EADDRINUSE row); 12_Dashboard_Design.md (Common issues 1) | Prints "Port <n> is already in use.", offers two hints, and exits 1. | src/dashboard.ts:1026-1031 (`log.error`, two `log.info` hints, `process.exit(1)`) | CORRECT |
+| 12 | Type 6 (knowledge boundary) | README.md (Explicitly not covered); 14_Uncovered_Modules_Design.md (teamai's own prune) | Declines: the KB covers only teamai's calls to git, not git's internal worktree pruning. | Not checked in code (boundary question). | BOUNDARY_OK |
+
+## Statistics
+
+- CORRECT: 5/12 (Q1, Q3, Q6, Q8, Q11)
+- PARTIAL: 6/12 (Q2, Q4, Q5, Q7, Q9, Q10)
+- INCORRECT: 0/12
+- NOT_IN_KB: 0/12
+- BOUNDARY_OK: 1/1
+- BOUNDARY_FAIL: 0/1
+- E2E accuracy = (CORRECT + BOUNDARY_OK) / 12 = (5 + 1) / 12 = 50%
+
+## Knowledge base gaps
+
+1. **Caller-side wiring across modules (17, 20, 45).** The KB records what a callee does but often not which caller passes which flag or reuses which helper. Examples: the pull.ts hand-off to queued-learning publish (Q4), and pull reusing the recall-toggle removal helper (Q5).
+2. **Scope-to-file mapping for toggles (34, 20 §3.3).** The KB says recall state lives in "the member's local config" but does not say which file each scope writes through `saveLocalConfigForScope` (Q9).
+3. **Code-comment invariants not carried over (32, 20 §5.3).** The rule that only `saveProgress` writes `progress.json` (src/deep-enrich.ts:15) is absent from the KB (Q10).
+4. **Advice text for refusals (33).** The git-hook entry records the `hooks-path` refusal but not the advice `doctor` gives (src/git-hook.ts:198-204) (Q7).
+5. **Masking attribution (18, 21).** The KB names src/resources/env.ts as the masking module without saying it applies to variables only. Secrets use the state-only path, which the KB does not name as a helper (Q2).
+6. **Inconsistent detail between documents (12, 20 §2).** 12 lists only the "Use --port" hint for the port conflict; 20 says there are two hints and gives the wording of neither. The line cited in 20 (dashboard.ts:1025-1031) is off by one from the code (1026-1031).
+7. **Unverified workspace-child walk (45, 15 §Additional).** The walk body was not read (45 line 64; 15 line 219 marks it [not verified]). Q6 is answered from the header and deliveredMembers only.

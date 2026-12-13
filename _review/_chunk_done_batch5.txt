@@ -1,0 +1,4 @@
+README.md
+teamai-cli Technical Architecture.md
+teamai-cli Business Architecture.md
+teamai-cli Deployment Architecture.md

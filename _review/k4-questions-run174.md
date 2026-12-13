@@ -1,0 +1,16 @@
+# teamai validation questions, run 174
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | In the OpenClaw tool package, `family` in `packages/tool-openclaw/src/index.ts` and `facts` in `packages/tool-openclaw/src/facts.ts` both carry `tools` and `detect`. Which fields does `facts` leave out compared with `family`, and which file consumes `facts`? |
+| 2 | 1 (component responsibility) | In `resolveTeamRef` (`src/team-ref.ts`), a branch named `X` exists on origin but its tree has no `teamai.yaml`, and a tag named `X` exists whose commit does contain `teamai.yaml`. What does `resolveTeamRef(localPath, 'X')` return or throw, and is the tag ever tried? |
+| 3 | 1 (component responsibility) | What command does the OpenClaw version detector in `packages/tool-openclaw/src/detect.ts` probe, and what string does its `read` function return for the probe output `OpenClaw 2026.10.9`? |
+| 4 | 2 (call relationships) | Which non-test source files call `teamRefBlocker` directly, and which exported function contains each call? |
+| 5 | 2 (call relationships) | In `transitionTeamRepo` (`src/team-ref.ts`), when a `--team-ref` pin will check out a different commit, which of these run before `git checkout --detach`: the uncommitted-changes check, the submodule clearing, or both? Give their order. |
+| 6 | 3 (allowed or refused) | A workspace in git mode, with no user-scope install of the same team, holds the pin `v1` in its local config. The member runs `teamai pull --team-ref main`, where `main` is the team repo's default branch. Does the pin survive the command, and what transition label does `transitionTeamRepo` return? |
+| 7 | 3 (allowed or refused) | What does `teamRefBlocker` return for a project config with `repo.kind` set to `self` and `inheritUserScope` set to `true`, with no user config? What does it return if the project config is null and the user config is the same? |
+| 8 | 4 (where data is stored) | When `teamai pull --team-ref v1` succeeds in a workspace, the new pin is saved by `saveLocalConfigForScope`. Which function decides the directory of that save, and what file name is written there? |
+| 9 | 4 (where data is stored) | With these OpenClaw environment values: `OPENCLAW_HOME=/srv/oc-home`, `OPENCLAW_STATE_DIR=state`, `OPENCLAW_PROFILE=work`; process working directory `/srv/project`; `HOME=/root`. Which directory does `openclawState` in `src/tool-home.ts` return, and which variable does it name as its source? |
+| 10 | 5 (error or failure) | The `openclaw-hooks-enabled` gate in `src/read-gates.ts` reads `openclaw.json` from the OpenClaw state directory. The file exists but is not valid JSON5. Does the gate report the hook as met or as a blocked verdict, and what does its fix text say about whether OpenClaw loads teamai's hook? |
+| 11 | 5 (error or failure) | A member has no pin, the team repo is on a detached HEAD, and the fetch inside `transitionTeamRepo` fails with a network error. Which error class is thrown and what is its cause? How would the same failure surface if the workspace were pinned to `v1`? |
+| 12 | 6 (knowledge boundary) | How many seconds does a `git fetch` of a 200 MB team repository from github.com take on a typical developer laptop, according to measurements that teamai's maintainers have recorded? |

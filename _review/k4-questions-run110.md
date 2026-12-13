@@ -1,0 +1,16 @@
+# teamai validation questions, run 110
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | In the hook fast path, which module and function decide, from argv and the environment alone, whether a `hook-dispatch` call may skip stdin? If `TEAMAI_LAUNCHED_BY` is set to a launcher other than `workflow`, what verdict does that function return for `hook-dispatch post-tool-use --tool claude`, and does `runHookFastPath` read stdin for that verdict? |
+| 2 | 1 (component responsibility) | Which package holds the shared regular-file read helpers that the CLI uses? Does `readRegularFile` refuse a file above a size limit before it reads any bytes? If it refuses something, name the check it applies and the error class it throws. |
+| 3 | 1 (component responsibility) | A folder resource is recognised by a marker file name. Which constant maps each resource type to its marker, which function tests a folder for its marker, and why does that function compare against the names `readdir` returns instead of testing the path directly? |
+| 4 | 2 (call relationships) | Follow `teamai pull` when the repository is unchanged since the last sync and the recorded skills directories have not moved. Which function re-delivers the environment variables on that path, and under what condition does it run? Which function refreshes the learnings branch on that path, and is that call conditional? |
+| 5 | 2 (call relationships) | Trace `teamai import --cache-gc` from its action in `src/index.ts` down to the call that deletes a cache directory. Name each function in call order and the file each one lives in. |
+| 6 | 3 (allowed or refused) | Does `teamai import --cache-gc --dry-run` run? If it runs, does it delete any cache directory, and does it rewrite the cache index file? |
+| 7 | 3 (allowed or refused) | What does `teamai remove learnings my-learning` do? Give the exit code, the resource types its message names as supported, and whether any file changes. |
+| 8 | 4 (where data is stored) | Where does `teamai import --cache-status` read its cache index from? Give the file name of the index, the default directory of the cache root, and the environment variable that moves the cache root. |
+| 9 | 4 (where data is stored) | When the hook command deferred the login shell and its payload is larger than the piped-payload limit, where does the hook command write the payload before it starts the background child? Give the directory, the file-name pattern and the file mode, and say what removes the file if the background child never starts. |
+| 10 | 5 (error or failure) | The cache index file on disk is 11 MB. What does `teamai import --cache-status` print? Does it raise an error to the user, and does it change the index file on disk? |
+| 11 | 5 (error or failure) | `teamai uninstall --agent Nonesuch` is run in a workspace with a valid teamai config. What exit code does it set, what message does it print, and does it remove any file before it returns? |
+| 12 | 6 (knowledge boundary) | What was the measured median wall-clock time, in milliseconds, that `teamai hook-dispatch post-tool-use` kept an agent waiting on macOS in the most recent CI agent wait budget run on main? |

@@ -1,0 +1,16 @@
+# teamai validation questions, run 153
+
+| No. | Type | Question |
+|---|---|---|
+| 1 | 1 (component responsibility) | In `src/folder-markers.ts`, how does `holdsMarker(dir, marker)` decide whether a folder holds a resource marker, and why does a lower-case `rule.md` not count as `RULE.md` even on a file system that ignores case? |
+| 2 | 1 (component responsibility) | In `src/driver-identity.ts`, what does `driverIdentity(kind, workspace)` return for its `workspace` field, what does it use for `machine` when the hostname cannot be read, and which fields must match for `sameDriver` to return true? |
+| 3 | 1 (component responsibility) | In `packages/shared/src/type-of-service.ts`, which prototype does `ignoreTypeOfServiceRefusal()` patch, which errors does the patched setter swallow, and what does the function do on a Node version where `setTypeOfService` does not exist? |
+| 4 | 2 (call relationships) | In the `preAction` hook of `src/index.ts`, when a command is run with `--dry-run`, which check runs first: the dry-run refusal or the auto-migration trigger? Name the function each one calls and the module that defines it. |
+| 5 | 2 (call relationships) | When `teamai pull` checks for reserved team env names, it calls `reservedTeamEnvWarning` in `src/env-reserved.ts`. Trace the chain of functions from that call down to the check that recognizes a `TEAMAI_ENV_SH_<64 hex digits>` marker, and name the module that defines that check. |
+| 6 | 3 (allowed or refused) | Of `teamai import --from-iwiki <space> --dry-run` and `teamai import --from-repo <url> --dry-run`, which one runs as a preview, and what does the other one print and exit with? Cite the guard in `src/dry-run-guard.ts`. |
+| 7 | 3 (allowed or refused) | A team declares an env variable named `ZDOTDIR` and `teamai pull` runs. Does pull write an `export ZDOTDIR=` line into `env.sh`, and what does the member see? Name the filter in `src/resources/env.ts` that decides which keys are exported. |
+| 8 | 4 (where data is stored) | Where does teamai keep the record of what each `env.sh` exported, what does one entry hold for an exported value (the value itself or something else), how many entries are kept per key, and with what file mode is the record written? (`src/env-sh-exports.ts`) |
+| 9 | 4 (where data is stored) | When `teamai skill exclude add <skills...>` saves a change, which config field holds the excluded skill list, at which scope or scopes can it be saved, and which state field does the change clear so that the next pull performs a full sync? (`src/exclude.ts`) |
+| 10 | 5 (error or failure) | If `env.sh.exports.json` next to `env.sh` contains valid JSON that is not an object of string arrays (for example `[]`), does reading it throw? What does the caller receive, and is anything logged? (`src/env-sh-exports.ts`) |
+| 11 | 5 (error or failure) | `canList(folder)` in `packages/shared/src/fs-failure.ts`: for a folder that exists but sits in a parent directory this user cannot enter, does it return true, return false, or throw? What does it return for a folder that does not exist at all? |
+| 12 | 6 (knowledge boundary) | In the agent wait budget report that CI posted for the most recent pull request, what first-run wait in milliseconds is recorded for `teamai pull`? |
