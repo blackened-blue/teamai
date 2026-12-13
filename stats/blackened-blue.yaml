@@ -1,5 +1,5 @@
 username: blackened-blue
-updatedAt: 2026-12-13T12:05:58.459Z
+updatedAt: 2026-12-13T12:06:17.047Z
 skills:
   speckit-plan:
     count: 1
@@ -337,7 +337,7 @@ daily:
     sessionsEnded: 2
     sessionsSucceeded: 2
     promptTurns: 9
-    durationMs: 546913
+    durationMs: 564893
     sessionsCorrected: 0
     pricedRequests: 51
     costMicros: 57288
@@ -598,7 +598,7 @@ attended:
       sessionsEnded: 2
       sessionsSucceeded: 2
       promptTurns: 9
-      durationMs: 546913
+      durationMs: 564893
       sessionsCorrected: 0
       pricedRequests: 51
       costMicros: 57288
