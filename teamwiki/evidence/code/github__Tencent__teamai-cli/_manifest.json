@@ -1,35 +1,39 @@
 {
+  "schemaVersion": "team-wiki.codebase-output-manifest.v2",
+  "project": "github__Tencent__teamai-cli",
+  "generatedAt": "2026-12-08T17:59:30.491Z",
   "components": [
     {
       "slug": "src",
       "docPath": "evidence/code/github__Tencent__teamai-cli/src.md",
       "title": "src",
-      "category": "component",
-      "confidence": "EXTRACTED",
+      "category": "service",
+      "confidence": "INFERRED",
+      "responsibilities": [
+        "按 git/github/gitlab/cnb/gitcode/tgit 等 provider 解析并注册仓库访问处理器",
+        "重建与维护 wiki 及搜索索引，并抽取代码知识（AST 与 extractors）",
+        "管理缓存索引的加载、保存、访问时间更新与过期回收（GC）",
+        "接收并适配 agent 观测、技能与 hook 的输入输出"
+      ],
       "entrypoints": [
         "getHandler (src/resources/index.ts:36)",
         "getAllHandlers (src/resources/index.ts:40)",
         "inferDomain (src/utils/search-index.ts:281)",
-        "teamaiWrapperPath (src/builtin-hooks.ts:112)",
-        "teamaiWrapperSource (src/builtin-hooks.ts:117)"
-      ]
-    },
-    {
-      "slug": "oxlint-plugin-teamai",
-      "docPath": "evidence/code/github__Tencent__teamai-cli/oxlint-plugin-teamai.md",
-      "title": "oxlint-plugin-teamai",
-      "category": "component",
-      "confidence": "EXTRACTED",
-      "entrypoints": [
-        "noReflectApplyRule (oxlint-plugin-teamai/anti-slop/rules/no-reflect-apply.ts:6)"
+        "applyPhase2Adjustments (src/contribute-check.ts:427)",
+        "appliedTeamEnv (src/env-resolution.ts:208)"
       ]
     },
     {
       "slug": "scripts",
       "docPath": "evidence/code/github__Tencent__teamai-cli/scripts.md",
       "title": "scripts",
-      "category": "component",
-      "confidence": "EXTRACTED",
+      "category": "entry",
+      "confidence": "INFERRED",
+      "responsibilities": [
+        "度量 agent 上下文文本量与 hook/pull 等待进程数并输出预算报告（agent-context-budget、agent-wait-budget）",
+        "观测 verify world 中的沙箱与容器环境，判断是否泄漏到真实 HOME 或当前检出目录（verify/observer）",
+        "校验并生成文档一致性产物，包括命令参考、工具支持页、glossary 禁用词与文档检查（commands-reference、command-table、tool-support、glossary-avoid、doc-check）"
+      ],
       "entrypoints": [
         "observerReads (scripts/verify/observer.ts:58)",
         "startObserver (scripts/verify/observer.ts:236)",
@@ -40,54 +44,47 @@
       "slug": "packages",
       "docPath": "evidence/code/github__Tencent__teamai-cli/packages.md",
       "title": "packages",
-      "category": "component",
-      "confidence": "EXTRACTED",
+      "category": "service",
+      "confidence": "INFERRED",
+      "responsibilities": [
+        "为 Claude、Codex、Cursor、Copilot 等各 AI 编码工具提供独立的适配实现",
+        "提供工具步骤运行时（runtime-tools），供工作流执行与工具相关的步骤",
+        "按各工具的格式约定，把团队的技能、规则、agent 定义等资源交付到对应工具"
+      ],
+      "entrypoints": []
+    },
+    {
+      "slug": "oxlint-plugin-teamai",
+      "docPath": "evidence/code/github__Tencent__teamai-cli/oxlint-plugin-teamai.md",
+      "title": "oxlint-plugin-teamai",
+      "category": "entry",
+      "confidence": "INFERRED",
+      "responsibilities": [
+        "以 oxlint 插件形式定义并导出 anti-slop 系列 lint 规则，拦截未知类型、宽泛字典类型、Reflect 调用、模块 mock、对象参数等不良写法",
+        "维护规则共用的失败码常量与工具函数，并提供字典类型判定等共享逻辑",
+        "为仓库的 TypeScript 代码提供可复用的质量门禁，使其在 lint 阶段即可发现问题"
+      ],
       "entrypoints": [
-        "WRAPPER_PREFIX (packages/runtime-kit/src/outer.ts:21)",
-        "serveRuntime (packages/runtime-kit/src/serve.ts:112)",
-        "HostRouteSchema (packages/runtime-sandbox/src/provider.ts:122)",
-        "placeHandlers (packages/runtime-t3/src/place.ts:82)",
-        "appendRegularFile (packages/shared/src/regular-file.ts:188)"
+        "noReflectApplyRule (oxlint-plugin-teamai/anti-slop/rules/no-reflect-apply.ts:6)"
       ]
-    },
-    {
-      "slug": "tsup.config.ts",
-      "docPath": "evidence/code/github__Tencent__teamai-cli/tsup.config.ts.md",
-      "title": "tsup.config.ts",
-      "category": "component",
-      "confidence": "EXTRACTED"
-    },
-    {
-      "slug": "vitest.config.ts",
-      "docPath": "evidence/code/github__Tencent__teamai-cli/vitest.config.ts.md",
-      "title": "vitest.config.ts",
-      "category": "component",
-      "confidence": "EXTRACTED"
-    },
-    {
-      "slug": "vitest.e2e.config.ts",
-      "docPath": "evidence/code/github__Tencent__teamai-cli/vitest.e2e.config.ts.md",
-      "title": "vitest.e2e.config.ts",
-      "category": "component",
-      "confidence": "EXTRACTED"
-    },
-    {
-      "slug": "vitest.windows.config.ts",
-      "docPath": "evidence/code/github__Tencent__teamai-cli/vitest.windows.config.ts.md",
-      "title": "vitest.windows.config.ts",
-      "category": "component",
-      "confidence": "EXTRACTED"
-    },
-    {
-      "slug": ".github",
-      "docPath": "evidence/code/github__Tencent__teamai-cli/.github.md",
-      "title": ".github",
-      "category": "component",
-      "confidence": "EXTRACTED"
     }
   ],
-  "edges": [],
-  "schemaVersion": "team-wiki.codebase-output-manifest.v2",
-  "project": "github__Tencent__teamai-cli",
-  "generatedAt": "2026-11-27T16:45:29.538Z"
+  "edges": [
+    {
+      "from": "scripts",
+      "to": "packages",
+      "relation": "DEPENDS_ON",
+      "confidence": "EXTRACTED",
+      "source": "code-heuristic",
+      "reason": "scripts imports from packages"
+    },
+    {
+      "from": "scripts",
+      "to": "src",
+      "relation": "DEPENDS_ON",
+      "confidence": "EXTRACTED",
+      "source": "code-heuristic",
+      "reason": "scripts imports from src"
+    }
+  ]
 }

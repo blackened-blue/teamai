@@ -1,20 +1,20 @@
 # Team Wiki Index
 
-Last updated: 2026-11-27T16:45:30.424Z
+Last updated: 2026-12-08T18:06:40.774Z
 
 ## Stats
 
 - 仓库: 1
-- Facts: 13807
+- Facts: 3157
 - 图谱节点: 7307
 - 图谱边: 18743
 - 接口: MQ:2
 
 ## Domain Summaries
 
-### 其他 (2 APIs)
+### AI编码工具配置管理 (2 APIs)
 
-- [github__Tencent__teamai-cli](./evidence/code/github__Tencent__teamai-cli/index.md) — **13807 facts** extracted from 1040 files. Graph: 7307 nodes, 18743 edges.
+- [github__Tencent__teamai-cli](./evidence/code/github__Tencent__teamai-cli/index.md) — **3157 facts** extracted from 220 files. Graph: 1145 nodes, 1207 edges.
 
 ## Navigation
 
