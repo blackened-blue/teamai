@@ -1,5 +1,5 @@
 username: blackened-blue
-updatedAt: 2026-12-31T10:34:52.554Z
+updatedAt: 2026-12-31T13:01:55.067Z
 skills:
   speckit-plan:
     count: 1
@@ -23,16 +23,16 @@ skills:
     count: 1
     lastUsed: 2026-12-13T12:09:51.995Z
 interventions:
-  sessions: 208
+  sessions: 209
   interrupt: 3
   toolReject: 2
   correction: 147
-prompts: 1603
+prompts: 1613
 tokens:
-  input: 67052
-  output: 28270886
-  cacheRead: 4006091573
-  cacheCreation: 114319624
+  input: 82433
+  output: 28662055
+  cacheRead: 4041451532
+  cacheCreation: 115278075
 daily:
   2026-10-22:
     sessionsEnded: 5
@@ -375,23 +375,34 @@ daily:
     promptTurns: 0
     durationMs: 0
     sessionsCorrected: 0
-    pricedRequests: 44
-    costMicros: 3228105
+    pricedRequests: 125
+    costMicros: 11543508
     cacheReadTokens: 0
     cacheEligibleInputTokens: 0
     priceVersion: reported
+  2026-12-31:
+    sessionsEnded: 1
+    sessionsSucceeded: 1
+    promptTurns: 10
+    durationMs: 3187906
+    sessionsCorrected: 0
+    pricedRequests: 84
+    costMicros: 14309102
+    cacheReadTokens: 35359959
+    cacheEligibleInputTokens: 36333791
+    priceVersion: reported
 attended:
   interventions:
-    sessions: 177
+    sessions: 178
     interrupt: 2
     toolReject: 2
     correction: 37
-  prompts: 1176
+  prompts: 1186
   tokens:
-    input: 63848
-    output: 26193496
-    cacheRead: 3586085574
-    cacheCreation: 104620043
+    input: 79229
+    output: 26584665
+    cacheRead: 3621445533
+    cacheCreation: 105578494
   daily:
     2026-10-28:
       sessionsEnded: 0
@@ -669,10 +680,21 @@ attended:
       promptTurns: 0
       durationMs: 0
       sessionsCorrected: 0
-      pricedRequests: 44
-      costMicros: 3228105
+      pricedRequests: 125
+      costMicros: 11543508
       cacheReadTokens: 0
       cacheEligibleInputTokens: 0
+      priceVersion: reported
+    2026-12-31:
+      sessionsEnded: 1
+      sessionsSucceeded: 1
+      promptTurns: 10
+      durationMs: 3187906
+      sessionsCorrected: 0
+      pricedRequests: 84
+      costMicros: 14309102
+      cacheReadTokens: 35359959
+      cacheEligibleInputTokens: 36333791
       priceVersion: reported
 outcomes:
   attended:
