@@ -1,5 +1,5 @@
 username: blackened-blue
-updatedAt: 2026-12-31T14:56:14.620Z
+updatedAt: 2026-12-31T14:59:10.040Z
 skills:
   speckit-plan:
     count: 1
@@ -22,12 +22,15 @@ skills:
   wait-what:
     count: 1
     lastUsed: 2026-12-13T12:09:51.995Z
+  writing-for-agents:
+    count: 1
+    lastUsed: 2026-12-31T14:57:47.035Z
 interventions:
-  sessions: 210
+  sessions: 211
   interrupt: 3
   toolReject: 2
   correction: 147
-prompts: 1622
+prompts: 1624
 tokens:
   input: 102400
   output: 28741755
@@ -393,11 +396,11 @@ daily:
     priceVersion: reported
 attended:
   interventions:
-    sessions: 179
+    sessions: 180
     interrupt: 2
     toolReject: 2
     correction: 37
-  prompts: 1195
+  prompts: 1197
   tokens:
     input: 99196
     output: 26664365
