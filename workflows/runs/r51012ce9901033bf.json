@@ -4,13 +4,183 @@
   "workflow": "deliver-goal",
   "sourceHash": "cc74ae0d24e6b31c71abfd086ba786f3a87e868e16a655d8d052d5b16e4c8463",
   "teamRevision": "a05354408c3e4abfb8ae186bd7c3bd6541a7e051",
-  "phase": "start",
+  "phase": "end",
   "runMode": "attended",
   "origin": {
     "source": "team"
   },
-  "status": "running",
+  "status": "succeeded",
   "startedAt": "2027-01-02T05:09:35.990Z",
   "username": "blackened-blue",
-  "publishedAt": "2027-01-02T05:09:36.076Z"
+  "publishedAt": "2027-01-02T05:54:08.947Z",
+  "driver": {
+    "kind": "skill"
+  },
+  "endedAt": "2027-01-02T05:54:08.940Z",
+  "retainedUntil": "2027-01-16T05:54:08.940Z",
+  "durationMs": 2672950,
+  "steps": [
+    {
+      "step": "define",
+      "pass": 1,
+      "outcome": "success",
+      "runMode": "attended"
+    },
+    {
+      "step": "stop-goal",
+      "pass": 1
+    },
+    {
+      "step": "advise",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "technical-advisor"
+        }
+      },
+      "outcome": "success",
+      "runMode": "attended"
+    },
+    {
+      "step": "agree",
+      "pass": 1,
+      "outcome": "success",
+      "runMode": "attended"
+    },
+    {
+      "step": "stop",
+      "pass": 1
+    },
+    {
+      "step": "plan",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "session-coordinator"
+        }
+      },
+      "outcome": "success",
+      "runMode": "attended"
+    },
+    {
+      "step": "build",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "code-worker"
+        }
+      },
+      "outcome": "success"
+    },
+    {
+      "step": "build[0]",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "code-worker"
+        }
+      },
+      "outcome": "success",
+      "runMode": "attended",
+      "outcomes": [
+        {
+          "kind": "commit",
+          "sha": "c3fd3ac6d320560d0119574ee7d526c7b3305106"
+        }
+      ]
+    },
+    {
+      "step": "build[1]",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "code-worker"
+        }
+      },
+      "outcome": "success",
+      "runMode": "attended",
+      "outcomes": [
+        {
+          "kind": "commit",
+          "sha": "4de60528cf15930bf8224ab6a809898ea019e71e"
+        }
+      ]
+    },
+    {
+      "step": "deliver",
+      "pass": 1,
+      "outcome": "success"
+    },
+    {
+      "step": "deliver.integrate",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "code-worker"
+        }
+      },
+      "outcome": "success",
+      "runMode": "attended",
+      "outcomes": [
+        {
+          "kind": "commit",
+          "sha": "4de60528cf15930bf8224ab6a809898ea019e71e"
+        },
+        {
+          "kind": "commit",
+          "sha": "c3fd3ac6d320560d0119574ee7d526c7b3305106"
+        },
+        {
+          "kind": "commit",
+          "sha": "491b33fe0ab56425933c574fdd05d9ff037a7b9e"
+        },
+        {
+          "kind": "commit",
+          "sha": "d15125d29d50435642d8552c5abde57c3f15822a"
+        }
+      ]
+    },
+    {
+      "step": "deliver.check",
+      "pass": 1,
+      "outcome": "success",
+      "runMode": "attended"
+    },
+    {
+      "step": "deliver.verify",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "session-coordinator"
+        }
+      },
+      "outcome": "success",
+      "runMode": "attended"
+    },
+    {
+      "step": "deliver.fix",
+      "pass": 1,
+      "agent": {
+        "definition": {
+          "name": "code-worker"
+        }
+      }
+    },
+    {
+      "step": "settle",
+      "pass": 1
+    },
+    {
+      "step": "reject",
+      "pass": 1
+    }
+  ],
+  "stepCounts": {
+    "total": 16,
+    "succeeded": 11,
+    "failed": 0,
+    "skipped": 5,
+    "cancelled": 0
+  },
+  "iterations": 9
 }
