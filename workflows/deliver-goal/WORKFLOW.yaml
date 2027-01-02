@@ -1,0 +1,118 @@
+schemaVersion: v1alpha1
+name: deliver-goal
+description: Have the user confirm the goal, then confirm the success criteria separately, and then plan, build, and check until every criterion passes, with session-coordinator, technical-advisor, and code-worker. Use when the user wants to set a goal with success criteria, or asks for coding work that takes several steps.
+invoke: ask
+inputs:
+  # What the user wants, in their own words
+  request: string
+  # How many code-workers may run at once
+  max_workers: number
+defaults:
+  inputs: { max_workers: 3 }
+ends: { stopped: succeeded, rejected: failed }
+outputs:
+  goal: steps.agree.outputs.goal
+  criteria: steps.deliver.outputs.criteria
+steps:
+  - id: define
+    interactive: true
+    prompt_file: define.md
+    output:
+      decision: go | stop
+      goal: string
+      out_of_scope: [string]
+      constraints: [string]
+      criteria: [{ id: string, text: string, check: string }]
+  - id: stop-goal
+    needs: [define]
+    if: steps.define.outputs.decision == 'stop'
+    end: stopped
+  # advise and plan read in worktrees of their own, so that notes written to CONTEXT.md in the checkout do not fail the step
+  - id: advise
+    needs: [define]
+    if: steps.define.outputs.decision == 'go'
+    workspace: new
+    agent: technical-advisor
+    prompt_file: advise.md
+    output:
+      verdict: ready | revise
+      findings: [{ about: string, problem: string, suggestion: string }]
+      approach: string
+      risks: [string]
+  - id: agree
+    needs: [define, advise]
+    if: steps.define.outputs.decision == 'go' && steps.advise.outcome == 'success'
+    interactive: true
+    prompt_file: agree.md
+    output:
+      decision: go | stop
+      goal: string
+      out_of_scope: [string]
+      constraints: [string]
+      approach: string
+      criteria: [{ id: string, text: string, check: string }]
+  - id: stop
+    needs: [agree]
+    if: steps.agree.outputs.decision == 'stop'
+    end: stopped
+  - id: plan
+    needs: [agree]
+    if: steps.agree.outputs.decision == 'go'
+    workspace: new
+    agent: session-coordinator
+    prompt_file: plan.md
+    output:
+      tasks: [{ id: string, goal: string, files: [string], acceptance: [{ id: string, text: string, check: string }], after: [string] }]
+  - id: build
+    needs: [agree, plan]
+    for_each: { items: steps.plan.outputs.tasks, max_parallel: "{{ inputs.max_workers }}" }
+    workspace: new
+    agent: code-worker
+    prompt_file: build.md
+    output:
+      summary: string
+      evidence: [{ id: string, verdict: met | unmet | unverified, evidence: string }]
+      unresolved: [string]
+  - id: deliver
+    needs: [agree, plan, build]
+    workspace: new
+    workflow:
+      outputs: { verdict: steps.verify.outputs.verdict, criteria: steps.verify.outputs.criteria, problems: steps.verify.outputs.problems }
+      steps:
+        - id: integrate
+          agent: code-worker
+          prompt_file: integrate.md
+          output: { summary: string }
+        - id: check
+          needs: [integrate]
+          command: node "$TEAMAI_WORKFLOW_DIR/check.mjs"
+          env: { CRITERIA: "{{ steps.agree.outputs.criteria }}" }
+          output:
+            results: [{ id: string, status: pass | fail | manual, output: string }]
+        - id: verify
+          needs: [check]
+          workspace: read-only
+          agent: session-coordinator
+          prompt_file: verify.md
+          output:
+            verdict: met | not_met | bad_check
+            criteria: [{ id: string, verdict: met | unmet | unverified, evidence: string }]
+            problems: [string]
+        - id: fix
+          needs: [verify]
+          if: steps.verify.outputs.verdict == 'not_met'
+          agent: code-worker
+          prompt_file: fix.md
+          output: { summary: string, unresolved: [string] }
+          loop: { back_to: check, max_iterations: 3 }
+  # The code meets the criteria but a check command is wrong: whoever confirmed the criteria decides
+  - id: settle
+    needs: [agree, deliver]
+    if: steps.deliver.outputs.verdict == 'bad_check'
+    interactive: true
+    prompt_file: settle.md
+    output: { decision: accept | reject }
+  - id: reject
+    needs: [settle]
+    if: steps.settle.outputs.decision == 'reject'
+    end: rejected
